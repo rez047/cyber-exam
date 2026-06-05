@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cybersecurity & Python MCQ Exam</title>
+
+<style>
+body { font-family: Arial; background:#f4f4f4; margin:20px; }
+.container { background:white; padding:20px; border-radius:10px; max-width:1000px; margin:auto; }
+h1 { text-align:center; }
+
+.question { padding:10px; border-bottom:1px solid #ddd; }
+
+button {
+    padding:10px;
+    margin-top:10px;
+    cursor:pointer;
+    border:none;
+    background:black;
+    color:white;
+    border-radius:5px;
+}
+
+button:hover { opacity:0.8; }
+
+#result { font-size:18px; font-weight:bold; margin-top:20px; }
+
+.card {
+    background:#fafafa;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Cybersecurity & Python MCQ Exam (100 Marks)</h1>
+
+<div id="start">
+    <input id="studentName" placeholder="Enter Name">
+    <button onclick="startQuiz()">Start Exam</button>
+    <button onclick="adminLogin()">Admin Login</button>
+</div>
+
+<form id="quiz" style="display:none;">
+
+<h3>Cybersecurity + Python + Linux MCQs</h3>
+
+<!-- SAMPLE (You already have full 50 questions — keep yours here) -->
+
+<div class="question">1. Brute force attack is:<br>
+<input type="radio" name="q1" value="a"> Guessing passwords repeatedly<br>
+<input type="radio" name="q1" value="b"> Encrypting files<br>
+<input type="radio" name="q1" value="c"> Compressing data</div>
+
+<div class="question">2. Hydra is used for:<br>
+<input type="radio" name="q2" value="a"> Password testing<br>
+<input type="radio" name="q2" value="b"> Video editing<br>
+<input type="radio" name="q2" value="c"> Coding websites</div>
+
+
+<div class="question">3. Burp Suite is mainly used for:<br>
+<input type="radio" name="q3" value="a"> Web security testing<br>
+<input type="radio" name="q3" value="b"> Music streaming<br>
+<input type="radio" name="q3" value="c"> File storage</div>
+
+<div class="question">4. Nmap is used to:<br>
+<input type="radio" name="q4" value="a"> Scan networks<br>
+<input type="radio" name="q4" value="b"> Edit images<br>
+<input type="radio" name="q4" value="c"> Write documents</div>
+
+<div class="question">5. Wireshark is used for:<br>
+<input type="radio" name="q5" value="a"> Packet analysis<br>
+<input type="radio" name="q5" value="b"> Gaming<br>
+<input type="radio" name="q5" value="c"> File encryption</div>
+
+<div class="question">6. SQL injection targets:<br>
+<input type="radio" name="q6" value="a"> Databases<br>
+<input type="radio" name="q6" value="b"> CPU<br>
+<input type="radio" name="q6" value="c"> RAM</div>
+
+<div class="question">7. XSS stands for:<br>
+<input type="radio" name="q7" value="a"> Cross Site Scripting<br>
+<input type="radio" name="q7" value="b"> Extra Secure System<br>
+<input type="radio" name="q7" value="c"> XML Secure Syntax</div>
+
+<div class="question">8. Firewall is used to:<br>
+<input type="radio" name="q8" value="a"> Block unauthorized access<br>
+<input type="radio" name="q8" value="b"> Speed up CPU<br>
+<input type="radio" name="q8" value="c"> Store files</div>
+
+<div class="question">9. MFA improves:<br>
+<input type="radio" name="q9" value="a"> Login security<br>
+<input type="radio" name="q9" value="b"> Screen resolution<br>
+<input type="radio" name="q9" value="c"> Disk speed</div>
+
+<div class="question">10. Phishing is:<br>
+<input type="radio" name="q10" value="a"> Fake messages to steal data<br>
+<input type="radio" name="q10" value="b"> Data backup<br>
+<input type="radio" name="q10" value="c"> Encryption method</div>
+
+<!-- ============ PYTHON SECTION ============ -->
+
+<h3>Section B: Python Syntax & Logic</h3>
+
+<div class="question">11. Output of: print(2**3)<br>
+<input type="radio" name="q11" value="a"> 6<br>
+<input type="radio" name="q11" value="b"> 8<br>
+<input type="radio" name="q11" value="c"> 9</div>
+
+<div class="question">12. What is type([1,2,3])?<br>
+<input type="radio" name="q12" value="a"> List<br>
+<input type="radio" name="q12" value="b"> Tuple<br>
+<input type="radio" name="q12" value="c"> String</div>
+
+<div class="question">13. Output: print(len("cyber"))<br>
+<input type="radio" name="q13" value="a"> 4<br>
+<input type="radio" name="q13" value="b"> 5<br>
+<input type="radio" name="q13" value="c"> 6</div>
+
+<div class="question">14. Correct function definition:<br>
+<input type="radio" name="q14" value="a"> def myFunc():<br>
+<input type="radio" name="q14" value="b"> function myFunc():<br>
+<input type="radio" name="q14" value="c"> func myFunc():</div>
+
+<div class="question">15. Output: print(10//3)<br>
+<input type="radio" name="q15" value="a"> 3<br>
+<input type="radio" name="q15" value="b"> 3.33<br>
+<input type="radio" name="q15" value="c"> 4</div>
+
+<div class="question">16. Mutable type in Python:<br>
+<input type="radio" name="q16" value="a"> List<br>
+<input type="radio" name="q16" value="b"> Tuple<br>
+<input type="radio" name="q16" value="c"> String</div>
+
+<div class="question">17. Output: print("A"*3)<br>
+<input type="radio" name="q17" value="a"> AAA<br>
+<input type="radio" name="q17" value="b"> A3<br>
+<input type="radio" name="q17" value="c"> Error</div>
+
+<div class="question">18. Keyword for loop:<br>
+<input type="radio" name="q18" value="a"> for<br>
+<input type="radio" name="q18" value="b"> loop<br>
+<input type="radio" name="q18" value="c"> repeat</div>
+
+<div class="question">19. Output: print(5>3 and 2<1)<br>
+<input type="radio" name="q19" value="a"> True<br>
+<input type="radio" name="q19" value="b"> False<br>
+<input type="radio" name="q19" value="c"> Error</div>
+
+<div class="question">20. Correct list indexing starts at:<br>
+<input type="radio" name="q20" value="a"> 0<br>
+<input type="radio" name="q20" value="b"> 1<br>
+<input type="radio" name="q20" value="c"> -1</div>
+
+<!-- ============ CYBER DEFENSE ============ -->
+
+<h3>Section C: Attacks & Defense</h3>
+
+<div class="question">21. Brute force defense method:<br>
+<input type="radio" name="q21" value="a"> Account lockout<br>
+<input type="radio" name="q21" value="b"> Disable passwords<br>
+<input type="radio" name="q21" value="c"> Open access</div>
+
+<div class="question">22. Rate limiting prevents:<br>
+<input type="radio" name="q22" value="a"> Too many requests<br>
+<input type="radio" name="q22" value="b"> CPU overheating<br>
+<input type="radio" name="q22" value="c"> File loss</div>
+
+<div class="question">23. HTTPS uses:<br>
+<input type="radio" name="q23" value="a"> Encryption<br>
+<input type="radio" name="q23" value="b"> Compression<br>
+<input type="radio" name="q23" value="c"> HTML only</div>
+
+<div class="question">24. Session hijacking attacks:<br>
+<input type="radio" name="q24" value="a"> User sessions<br>
+<input type="radio" name="q24" value="b"> CPU memory<br>
+<input type="radio" name="q24" value="c"> Disk storage</div>
+
+<div class="question">25. Strong password practice:<br>
+<input type="radio" name="q25" value="a"> Unique & complex<br>
+<input type="radio" name="q25" value="b"> Reuse same password<br>
+<input type="radio" name="q25" value="c"> Write it in code</div>
+
+<!-- ================= CONTINUE TO 50 ================= -->
+
+<div class="question">26. Metasploit is used for:<br>
+<input type="radio" name="q26" value="a"> Exploitation testing<br>
+<input type="radio" name="q26" value="b"> Gaming<br>
+<input type="radio" name="q26" value="c"> Browsing</div>
+
+<div class="question">27. Default HTTP port:<br>
+<input type="radio" name="q27" value="a"> 80<br>
+<input type="radio" name="q27" value="b"> 22<br>
+<input type="radio" name="q27" value="c"> 443</div>
+
+<div class="question">28. SSH runs on port:<br>
+<input type="radio" name="q28" value="a"> 22<br>
+<input type="radio" name="q28" value="b"> 21<br>
+<input type="radio" name="q28" value="c"> 25</div>
+
+<div class="question">29. Default HTTPS port:<br>
+<input type="radio" name="q29" value="a"> 443<br>
+<input type="radio" name="q29" value="b"> 80<br>
+<input type="radio" name="q29" value="c"> 21</div>
+
+<div class="question">30. DNS is used for:<br>
+<input type="radio" name="q30" value="a"> Domain resolution<br>
+<input type="radio" name="q30" value="b"> File storage<br>
+<input type="radio" name="q30" value="c"> Encryption</div>
+
+<h3>Section D: Linux Fundamentals (Kali / SOC Basics)</h3>
+
+<div class="question">31. What does `sudo` allow a user to do?<br>
+<input type="radio" name="q31" value="a"> Run commands as administrator<br>
+<input type="radio" name="q31" value="b"> Delete files permanently<br>
+<input type="radio" name="q31" value="c"> Install games
+</div>
+
+<div class="question">32. What does `pwd` display?<br>
+<input type="radio" name="q32" value="a"> Current directory path<br>
+<input type="radio" name="q32" value="b"> Password strength<br>
+<input type="radio" name="q32" value="c"> Process list
+</div>
+
+<div class="question">33. What does `cd` do?<br>
+<input type="radio" name="q33" value="a"> Change directory<br>
+<input type="radio" name="q33" value="b"> Copy directory<br>
+<input type="radio" name="q33" value="c"> Create device
+</div>
+
+<div class="question">34. What does `mkdir` do?<br>
+<input type="radio" name="q34" value="a"> Create a folder<br>
+<input type="radio" name="q34" value="b"> Delete a file<br>
+<input type="radio" name="q34" value="c"> Move files
+</div>
+
+<div class="question">35. What does `nano` do?<br>
+<input type="radio" name="q35" value="a"> Text editor in terminal<br>
+<input type="radio" name="q35" value="b"> Network scanner<br>
+<input type="radio" name="q35" value="c"> Password cracker
+</div>
+
+<div class="question">36. What does `sudo apt update` do?<br>
+<input type="radio" name="q36" value="a"> Updates package list<br>
+<input type="radio" name="q36" value="b"> Installs OS<br>
+<input type="radio" name="q36" value="c"> Deletes updates
+</div>
+
+<div class="question">37. What does `sudo apt upgrade` do?<br>
+<input type="radio" name="q37" value="a"> Upgrades installed packages<br>
+<input type="radio" name="q37" value="b"> Deletes packages<br>
+<input type="radio" name="q37" value="c"> Formats system
+</div>
+
+<div class="question">38. Which command lists files in Linux?<br>
+<input type="radio" name="q38" value="a"> ls<br>
+<input type="radio" name="q38" value="b"> dirlist<br>
+<input type="radio" name="q38" value="c"> show
+</div>
+
+<div class="question">39. What does `rm` do?<br>
+<input type="radio" name="q39" value="a"> Removes files<br>
+<input type="radio" name="q39" value="b"> Renames files<br>
+<input type="radio" name="q39" value="c"> Repairs system
+</div>
+
+<div class="question">40. What does `chmod` control?<br>
+<input type="radio" name="q40" value="a"> File permissions<br>
+<input type="radio" name="q40" value="b"> File size<br>
+<input type="radio" name="q40" value="c"> File type
+</div>
+
+<div class="question">41. What is Linux mainly used for in cybersecurity?<br>
+<input type="radio" name="q41" value="a"> Penetration testing<br>
+<input type="radio" name="q41" value="b"> Gaming only<br>
+<input type="radio" name="q41" value="c"> Video editing
+</div>
+
+<div class="question">42. What does `cat` do?<br>
+<input type="radio" name="q42" value="a"> Displays file content<br>
+<input type="radio" name="q42" value="b"> Deletes files<br>
+<input type="radio" name="q42" value="c"> Compresses files
+</div>
+
+<div class="question">43. What does `touch` do?<br>
+<input type="radio" name="q43" value="a"> Creates empty file<br>
+<input type="radio" name="q43" value="b"> Edits file<br>
+<input type="radio" name="q43" value="c"> Runs file
+</div>
+
+<div class="question">44. What does `ifconfig` or `ip a` show?<br>
+<input type="radio" name="q44" value="a"> Network interfaces<br>
+<input type="radio" name="q44" value="b"> CPU usage<br>
+<input type="radio" name="q44" value="c"> Disk space
+</div>
+
+<div class="question">45. What does `ps` command show?<br>
+<input type="radio" name="q45" value="a"> Running processes<br>
+<input type="radio" name="q45" value="b"> File permissions<br>
+<input type="radio" name="q45" value="c"> Network routes
+</div>
+
+<div class="question">46. What does `kill` command do?<br>
+<input type="radio" name="q46" value="a"> Stops a process<br>
+<input type="radio" name="q46" value="b"> Deletes files<br>
+<input type="radio" name="q46" value="c"> Creates process
+</div>
+
+<div class="question">47. What does `grep` do?<br>
+<input type="radio" name="q47" value="a"> Searches text patterns<br>
+<input type="radio" name="q47" value="b"> Encrypts files<br>
+<input type="radio" name="q47" value="c"> Installs software
+</div>
+
+<div class="question">48. What does `man` command do?<br>
+<input type="radio" name="q48" value="a"> Shows manual/help pages<br>
+<input type="radio" name="q48" value="b"> Manages users<br>
+<input type="radio" name="q48" value="c"> Monitors network
+</div>
+
+<div class="question">49. What does `history` command show?<br>
+<input type="radio" name="q49" value="a"> Previous commands<br>
+<input type="radio" name="q49" value="b"> System logs only<br>
+<input type="radio" name="q49" value="c"> File list
+</div>
+
+<div class="question">50. Which symbol represents root directory in Linux?<br>
+<input type="radio" name="q50" value="a"> /<br>
+<input type="radio" name="q50" value="b"> #<br>
+<input type="radio" name="q50" value="c"> *
+</div>
+
+<button type="button" onclick="submitExam()">Submit Exam</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+let student = "";
+
+/* ================= START ================= */
+function startQuiz(){
+    student = document.getElementById("studentName").value;
+
+    if(!student){
+        alert("Enter name first");
+        return;
+    }
+
+    document.getElementById("start").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+}
+
+/* ================= ANSWERS ================= */
+/* IMPORTANT: paste your full Q1–Q50 answers here */
+const answers = {
+q1:"a", q2:"a", q3:"a", q4:"a", q5:"a",
+q6:"a", q7:"a", q8:"a", q9:"a", q10:"a",
+q11:"b", q12:"a", q13:"b", q14:"a", q15:"a",
+q16:"a", q17:"a", q18:"a", q19:"b", q20:"a",
+q21:"a", q22:"a", q23:"a", q24:"a", q25:"a",
+q26:"a", q27:"a", q28:"a", q29:"a", q30:"a",
+q31:"a", q32:"a", q33:"a", q34:"a", q35:"a",
+q36:"a", q37:"a", q38:"a", q39:"a", q40:"a",
+q41:"a", q42:"a", q43:"a", q44:"a", q45:"a",
+q46:"a", q47:"a", q48:"a", q49:"a", q50:"a",
+};
+
+/* ================= AUTO MARK ================= */
+function markExam(){
+    let score = 0;
+
+    for(let q in answers){
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if(selected && selected.value === answers[q]){
+            score += 2; // 50 questions = 100 marks
+        }
+    }
+
+    return score;
+}
+
+/* ================= SUBMIT ================= */
+function submitExam(){
+
+    let score = markExam();
+
+    let record = {
+        name: student,
+        score: score,
+        time: new Date().toLocaleString()
+    };
+
+    let data = JSON.parse(localStorage.getItem("results") || "[]");
+    data.push(record);
+    localStorage.setItem("results", JSON.stringify(data));
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("result").innerHTML =
+        "Student: " + student + "<br>" +
+        "Score: " + score + "/100<br>" +
+        "Saved successfully ✔";
+}
+
+/* ================= ADMIN LOGIN ================= */
+function adminLogin(){
+
+    let pass = prompt("Enter admin password:");
+
+    if(pass !== "admin123"){
+        alert("Access denied");
+        return;
+    }
+
+    openAdminPanel();
+}
+
+/* ================= ADMIN PANEL ================= */
+function openAdminPanel(){
+
+    let data = JSON.parse(localStorage.getItem("results") || "[]");
+
+    let html = "<h2>Admin Dashboard (Student Results)</h2>";
+
+    if(data.length === 0){
+        html += "<p>No submissions yet.</p>";
+    }
+
+    data.forEach((s, i) => {
+        html += `
+        <div class="card">
+            <b>Student:</b> ${s.name}<br>
+            <b>Score:</b> ${s.score}/100<br>
+            <b>Time:</b> ${s.time}
+        </div>
+        `;
+    });
+
+    document.getElementById("result").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
