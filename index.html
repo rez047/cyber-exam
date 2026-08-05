@@ -92,7 +92,6 @@
 
     .main-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
 
-    /* Instructions & Summary Cards */
     .info-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -139,7 +138,6 @@
     }
     .filter-btn.active { background-color: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Question Cards */
     .question-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -184,7 +182,6 @@
     .option-label:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--primary); }
     .option-label.disabled { cursor: not-allowed; }
 
-    /* Result styles post-submit */
     .option-label.correct-answer {
       background-color: var(--correct-bg) !important;
       border-color: var(--correct-border) !important;
@@ -209,7 +206,6 @@
     }
     [data-theme="dark"] .explanation-box { background-color: rgba(255, 255, 255, 0.03); }
 
-    /* Bottom Toolbar */
     .controls-panel {
       text-align: center;
       margin-top: 2rem;
@@ -248,7 +244,6 @@
       </p>
     </div>
 
-    <!-- Results Scoreboard (Hidden until submission) -->
     <div class="results-card" id="results-summary">
       <h2 id="pass-fail-title">Results Overview</h2>
       <p id="feedback-message" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
@@ -273,9 +268,9 @@
       </div>
 
       <div class="filter-group">
-        <button class="filter-btn active" onclick="filterQuestions('all')">Show All</button>
-        <button class="filter-btn" onclick="filterQuestions('incorrect')">Incorrect Only</button>
-        <button class="filter-btn" onclick="filterQuestions('unanswered')">Unanswered Only</button>
+        <button class="filter-btn active" onclick="filterQuestions('all', event)">Show All</button>
+        <button class="filter-btn" onclick="filterQuestions('incorrect', event)">Incorrect Only</button>
+        <button class="filter-btn" onclick="filterQuestions('unanswered', event)">Unanswered Only</button>
       </div>
     </div>
 
@@ -291,6 +286,14 @@
 
   <script>
     const questions = [
+      {
+        "id": 40,
+        "category": "SQL Injection",
+        "question": "Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?",
+        "options": [ "' OR '1'='1", "' AND 1=2", "|| id", "UNION SELECT NULL" ],
+        "answer": 0,
+        "explanation": "' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic."
+      },
       {
         "id": 41,
         "category": "SQL Injection",
@@ -406,7 +409,7 @@
       {
         "id": 55,
         "category": "Web Application Hacking",
-        "question": "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting '\"alg\": \"none\"'. What vulnerability is the attacker exploiting?",
+        "question": "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting 'alg': 'none'. What vulnerability is the attacker exploiting?",
         "options": [ "JWT Signature Bypass", "SQL Injection in JWT Claims", "XML External Entity Attack", "Cross-Site Scripting" ],
         "answer": 0,
         "explanation": "Setting 'alg': 'none' forces unverified JWT tokens through applications that accept unsigned tokens, bypassing signature verification controls."
@@ -441,15 +444,4 @@
         "question": "Which cloud security risk occurs when an attacker obtains persistent control over cloud management console API keys or root user credentials?",
         "options": [ "Control Plane Compromise / Account Takeover", "Side-channel VM escape", "BGP Route Leaking", "Subnet IP Conflict" ],
         "answer": 0,
-        "explanation": "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and billing."
-      }
-    ];
-
-    let submitted = false;
-
-    function renderQuestions() {
-      const container = document.getElementById('questions-container');
-      container.innerHTML = '';
-
-      questions.forEach((q, index) => {
-        const qCard = document.createEle
+        "explanation": "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and bi
