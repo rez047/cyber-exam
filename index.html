@@ -1,455 +1,455 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Cybersecurity & Python MCQ Exam</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEH Certification Practice Test</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #15803d;
+      
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #b91c1c;
+      
+      --amber-bg: #fef3c7;
+      --amber-border: #d97706;
+      --amber-text: #b45309;
 
-<style>
-body { font-family: Arial; background:#f4f4f4; margin:20px; }
-.container { background:white; padding:20px; border-radius:10px; max-width:1000px; margin:auto; }
-h1 { text-align:center; }
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
 
-.question { padding:10px; border-bottom:1px solid #ddd; }
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
 
-button {
-    padding:10px;
-    margin-top:10px;
-    cursor:pointer;
-    border:none;
-    background:black;
-    color:white;
-    border-radius:5px;
-}
+      --correct-bg: #064e3b;
+      --correct-border: #22c55e;
+      --correct-text: #86efac;
 
-button:hover { opacity:0.8; }
+      --wrong-bg: #7f1d1d;
+      --wrong-border: #ef4444;
+      --wrong-text: #fca5a5;
 
-#result { font-size:18px; font-weight:bold; margin-top:20px; }
+      --amber-bg: #78350f;
+      --amber-border: #f59e0b;
+      --amber-text: #fde68a;
 
-.card {
-    background:#fafafa;
-    padding:10px;
-    margin:10px 0;
-    border-radius:8px;
-    border:1px solid #ddd;
-}
-</style>
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .brand { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    
+    .theme-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .theme-toggle-btn:hover { background-color: var(--border-color); }
+
+    .main-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+    /* Instructions & Summary Cards */
+    .info-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .results-card {
+      display: none;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .score-headline { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .stat-box {
+      border: 1px solid var(--border-color);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+    .stat-number { font-size: 1.25rem; font-weight: 700; }
+
+    .filter-group { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+    .filter-btn {
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .filter-btn.active { background-color: var(--primary); color: white; border-color: var(--primary); }
+
+    /* Question Cards */
+    .question-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .q-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    
+    .badge {
+      display: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
+
+    .options-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .option-label:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--primary); }
+    .option-label.disabled { cursor: not-allowed; }
+
+    /* Result styles post-submit */
+    .option-label.correct-answer {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 600;
+    }
+    .option-label.wrong-selection {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+    }
+    .option-label.unanswered-highlight { border-style: dashed; }
+
+    .explanation-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: rgba(0, 0, 0, 0.03);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+    [data-theme="dark"] .explanation-box { background-color: rgba(255, 255, 255, 0.03); }
+
+    /* Bottom Toolbar */
+    .controls-panel {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .action-btn:hover { background-color: var(--primary-hover); }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn.reset-btn { background-color: var(--text-muted); display: none; }
+  </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<h1>Cybersecurity & Python MCQ Exam (100 Marks)</h1>
-
-<div id="start">
-    <input id="studentName" placeholder="Enter Name">
-    <button onclick="startQuiz()">Start Exam</button>
-    <button onclick="adminLogin()">Admin Login</button>
-</div>
-
-<form id="quiz" style="display:none;">
-
-<h3>Cybersecurity + Python + Linux MCQs</h3>
-
-<!-- SAMPLE (You already have full 50 questions — keep yours here) -->
-
-<div class="question">1. Brute force attack is:<br>
-<input type="radio" name="q1" value="a"> Guessing passwords repeatedly<br>
-<input type="radio" name="q1" value="b"> Encrypting files<br>
-<input type="radio" name="q1" value="c"> Compressing data</div>
-
-<div class="question">2. Hydra is used for:<br>
-<input type="radio" name="q2" value="a"> Password testing<br>
-<input type="radio" name="q2" value="b"> Video editing<br>
-<input type="radio" name="q2" value="c"> Coding websites</div>
-
-
-<div class="question">3. Burp Suite is mainly used for:<br>
-<input type="radio" name="q3" value="a"> Web security testing<br>
-<input type="radio" name="q3" value="b"> Music streaming<br>
-<input type="radio" name="q3" value="c"> File storage</div>
-
-<div class="question">4. Nmap is used to:<br>
-<input type="radio" name="q4" value="a"> Scan networks<br>
-<input type="radio" name="q4" value="b"> Edit images<br>
-<input type="radio" name="q4" value="c"> Write documents</div>
-
-<div class="question">5. Wireshark is used for:<br>
-<input type="radio" name="q5" value="a"> Packet analysis<br>
-<input type="radio" name="q5" value="b"> Gaming<br>
-<input type="radio" name="q5" value="c"> File encryption</div>
-
-<div class="question">6. SQL injection targets:<br>
-<input type="radio" name="q6" value="a"> Databases<br>
-<input type="radio" name="q6" value="b"> CPU<br>
-<input type="radio" name="q6" value="c"> RAM</div>
-
-<div class="question">7. XSS stands for:<br>
-<input type="radio" name="q7" value="a"> Cross Site Scripting<br>
-<input type="radio" name="q7" value="b"> Extra Secure System<br>
-<input type="radio" name="q7" value="c"> XML Secure Syntax</div>
-
-<div class="question">8. Firewall is used to:<br>
-<input type="radio" name="q8" value="a"> Block unauthorized access<br>
-<input type="radio" name="q8" value="b"> Speed up CPU<br>
-<input type="radio" name="q8" value="c"> Store files</div>
-
-<div class="question">9. MFA improves:<br>
-<input type="radio" name="q9" value="a"> Login security<br>
-<input type="radio" name="q9" value="b"> Screen resolution<br>
-<input type="radio" name="q9" value="c"> Disk speed</div>
-
-<div class="question">10. Phishing is:<br>
-<input type="radio" name="q10" value="a"> Fake messages to steal data<br>
-<input type="radio" name="q10" value="b"> Data backup<br>
-<input type="radio" name="q10" value="c"> Encryption method</div>
-
-<!-- ============ PYTHON SECTION ============ -->
-
-<h3>Section B: Python Syntax & Logic</h3>
-
-<div class="question">11. Output of: print(2**3)<br>
-<input type="radio" name="q11" value="a"> 6<br>
-<input type="radio" name="q11" value="b"> 8<br>
-<input type="radio" name="q11" value="c"> 9</div>
-
-<div class="question">12. What is type([1,2,3])?<br>
-<input type="radio" name="q12" value="a"> List<br>
-<input type="radio" name="q12" value="b"> Tuple<br>
-<input type="radio" name="q12" value="c"> String</div>
-
-<div class="question">13. Output: print(len("cyber"))<br>
-<input type="radio" name="q13" value="a"> 4<br>
-<input type="radio" name="q13" value="b"> 5<br>
-<input type="radio" name="q13" value="c"> 6</div>
-
-<div class="question">14. Correct function definition:<br>
-<input type="radio" name="q14" value="a"> def myFunc():<br>
-<input type="radio" name="q14" value="b"> function myFunc():<br>
-<input type="radio" name="q14" value="c"> func myFunc():</div>
-
-<div class="question">15. Output: print(10//3)<br>
-<input type="radio" name="q15" value="a"> 3<br>
-<input type="radio" name="q15" value="b"> 3.33<br>
-<input type="radio" name="q15" value="c"> 4</div>
-
-<div class="question">16. Mutable type in Python:<br>
-<input type="radio" name="q16" value="a"> List<br>
-<input type="radio" name="q16" value="b"> Tuple<br>
-<input type="radio" name="q16" value="c"> String</div>
-
-<div class="question">17. Output: print("A"*3)<br>
-<input type="radio" name="q17" value="a"> AAA<br>
-<input type="radio" name="q17" value="b"> A3<br>
-<input type="radio" name="q17" value="c"> Error</div>
-
-<div class="question">18. Keyword for loop:<br>
-<input type="radio" name="q18" value="a"> for<br>
-<input type="radio" name="q18" value="b"> loop<br>
-<input type="radio" name="q18" value="c"> repeat</div>
-
-<div class="question">19. Output: print(5>3 and 2<1)<br>
-<input type="radio" name="q19" value="a"> True<br>
-<input type="radio" name="q19" value="b"> False<br>
-<input type="radio" name="q19" value="c"> Error</div>
-
-<div class="question">20. Correct list indexing starts at:<br>
-<input type="radio" name="q20" value="a"> 0<br>
-<input type="radio" name="q20" value="b"> 1<br>
-<input type="radio" name="q20" value="c"> -1</div>
-
-<!-- ============ CYBER DEFENSE ============ -->
-
-<h3>Section C: Attacks & Defense</h3>
-
-<div class="question">21. Brute force defense method:<br>
-<input type="radio" name="q21" value="a"> Account lockout<br>
-<input type="radio" name="q21" value="b"> Disable passwords<br>
-<input type="radio" name="q21" value="c"> Open access</div>
-
-<div class="question">22. Rate limiting prevents:<br>
-<input type="radio" name="q22" value="a"> Too many requests<br>
-<input type="radio" name="q22" value="b"> CPU overheating<br>
-<input type="radio" name="q22" value="c"> File loss</div>
-
-<div class="question">23. HTTPS uses:<br>
-<input type="radio" name="q23" value="a"> Encryption<br>
-<input type="radio" name="q23" value="b"> Compression<br>
-<input type="radio" name="q23" value="c"> HTML only</div>
-
-<div class="question">24. Session hijacking attacks:<br>
-<input type="radio" name="q24" value="a"> User sessions<br>
-<input type="radio" name="q24" value="b"> CPU memory<br>
-<input type="radio" name="q24" value="c"> Disk storage</div>
-
-<div class="question">25. Strong password practice:<br>
-<input type="radio" name="q25" value="a"> Unique & complex<br>
-<input type="radio" name="q25" value="b"> Reuse same password<br>
-<input type="radio" name="q25" value="c"> Write it in code</div>
-
-<!-- ================= CONTINUE TO 50 ================= -->
-
-<div class="question">26. Metasploit is used for:<br>
-<input type="radio" name="q26" value="a"> Exploitation testing<br>
-<input type="radio" name="q26" value="b"> Gaming<br>
-<input type="radio" name="q26" value="c"> Browsing</div>
-
-<div class="question">27. Default HTTP port:<br>
-<input type="radio" name="q27" value="a"> 80<br>
-<input type="radio" name="q27" value="b"> 22<br>
-<input type="radio" name="q27" value="c"> 443</div>
-
-<div class="question">28. SSH runs on port:<br>
-<input type="radio" name="q28" value="a"> 22<br>
-<input type="radio" name="q28" value="b"> 21<br>
-<input type="radio" name="q28" value="c"> 25</div>
-
-<div class="question">29. Default HTTPS port:<br>
-<input type="radio" name="q29" value="a"> 443<br>
-<input type="radio" name="q29" value="b"> 80<br>
-<input type="radio" name="q29" value="c"> 21</div>
-
-<div class="question">30. DNS is used for:<br>
-<input type="radio" name="q30" value="a"> Domain resolution<br>
-<input type="radio" name="q30" value="b"> File storage<br>
-<input type="radio" name="q30" value="c"> Encryption</div>
-
-<h3>Section D: Linux Fundamentals (Kali / SOC Basics)</h3>
-
-<div class="question">31. What does `sudo` allow a user to do?<br>
-<input type="radio" name="q31" value="a"> Run commands as administrator<br>
-<input type="radio" name="q31" value="b"> Delete files permanently<br>
-<input type="radio" name="q31" value="c"> Install games
-</div>
-
-<div class="question">32. What does `pwd` display?<br>
-<input type="radio" name="q32" value="a"> Current directory path<br>
-<input type="radio" name="q32" value="b"> Password strength<br>
-<input type="radio" name="q32" value="c"> Process list
-</div>
-
-<div class="question">33. What does `cd` do?<br>
-<input type="radio" name="q33" value="a"> Change directory<br>
-<input type="radio" name="q33" value="b"> Copy directory<br>
-<input type="radio" name="q33" value="c"> Create device
-</div>
-
-<div class="question">34. What does `mkdir` do?<br>
-<input type="radio" name="q34" value="a"> Create a folder<br>
-<input type="radio" name="q34" value="b"> Delete a file<br>
-<input type="radio" name="q34" value="c"> Move files
-</div>
-
-<div class="question">35. What does `nano` do?<br>
-<input type="radio" name="q35" value="a"> Text editor in terminal<br>
-<input type="radio" name="q35" value="b"> Network scanner<br>
-<input type="radio" name="q35" value="c"> Password cracker
-</div>
-
-<div class="question">36. What does `sudo apt update` do?<br>
-<input type="radio" name="q36" value="a"> Updates package list<br>
-<input type="radio" name="q36" value="b"> Installs OS<br>
-<input type="radio" name="q36" value="c"> Deletes updates
-</div>
-
-<div class="question">37. What does `sudo apt upgrade` do?<br>
-<input type="radio" name="q37" value="a"> Upgrades installed packages<br>
-<input type="radio" name="q37" value="b"> Deletes packages<br>
-<input type="radio" name="q37" value="c"> Formats system
-</div>
-
-<div class="question">38. Which command lists files in Linux?<br>
-<input type="radio" name="q38" value="a"> ls<br>
-<input type="radio" name="q38" value="b"> dirlist<br>
-<input type="radio" name="q38" value="c"> show
-</div>
-
-<div class="question">39. What does `rm` do?<br>
-<input type="radio" name="q39" value="a"> Removes files<br>
-<input type="radio" name="q39" value="b"> Renames files<br>
-<input type="radio" name="q39" value="c"> Repairs system
-</div>
-
-<div class="question">40. What does `chmod` control?<br>
-<input type="radio" name="q40" value="a"> File permissions<br>
-<input type="radio" name="q40" value="b"> File size<br>
-<input type="radio" name="q40" value="c"> File type
-</div>
-
-<div class="question">41. What is Linux mainly used for in cybersecurity?<br>
-<input type="radio" name="q41" value="a"> Penetration testing<br>
-<input type="radio" name="q41" value="b"> Gaming only<br>
-<input type="radio" name="q41" value="c"> Video editing
-</div>
-
-<div class="question">42. What does `cat` do?<br>
-<input type="radio" name="q42" value="a"> Displays file content<br>
-<input type="radio" name="q42" value="b"> Deletes files<br>
-<input type="radio" name="q42" value="c"> Compresses files
-</div>
-
-<div class="question">43. What does `touch` do?<br>
-<input type="radio" name="q43" value="a"> Creates empty file<br>
-<input type="radio" name="q43" value="b"> Edits file<br>
-<input type="radio" name="q43" value="c"> Runs file
-</div>
-
-<div class="question">44. What does `ifconfig` or `ip a` show?<br>
-<input type="radio" name="q44" value="a"> Network interfaces<br>
-<input type="radio" name="q44" value="b"> CPU usage<br>
-<input type="radio" name="q44" value="c"> Disk space
-</div>
-
-<div class="question">45. What does `ps` command show?<br>
-<input type="radio" name="q45" value="a"> Running processes<br>
-<input type="radio" name="q45" value="b"> File permissions<br>
-<input type="radio" name="q45" value="c"> Network routes
-</div>
-
-<div class="question">46. What does `kill` command do?<br>
-<input type="radio" name="q46" value="a"> Stops a process<br>
-<input type="radio" name="q46" value="b"> Deletes files<br>
-<input type="radio" name="q46" value="c"> Creates process
-</div>
-
-<div class="question">47. What does `grep` do?<br>
-<input type="radio" name="q47" value="a"> Searches text patterns<br>
-<input type="radio" name="q47" value="b"> Encrypts files<br>
-<input type="radio" name="q47" value="c"> Installs software
-</div>
-
-<div class="question">48. What does `man` command do?<br>
-<input type="radio" name="q48" value="a"> Shows manual/help pages<br>
-<input type="radio" name="q48" value="b"> Manages users<br>
-<input type="radio" name="q48" value="c"> Monitors network
-</div>
-
-<div class="question">49. What does `history` command show?<br>
-<input type="radio" name="q49" value="a"> Previous commands<br>
-<input type="radio" name="q49" value="b"> System logs only<br>
-<input type="radio" name="q49" value="c"> File list
-</div>
-
-<div class="question">50. Which symbol represents root directory in Linux?<br>
-<input type="radio" name="q50" value="a"> /<br>
-<input type="radio" name="q50" value="b"> #<br>
-<input type="radio" name="q50" value="c"> *
-</div>
-
-<button type="button" onclick="submitExam()">Submit Exam</button>
-
-</form>
-
-<div id="result"></div>
-
-</div>
-
-<script>
-
-let student = "";
-
-/* ================= START ================= */
-function startQuiz(){
-    student = document.getElementById("studentName").value;
-
-    if(!student){
-        alert("Enter name first");
-        return;
-    }
-
-    document.getElementById("start").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-}
-
-/* ================= ANSWERS ================= */
-/* IMPORTANT: paste your full Q1–Q50 answers here */
-const answers = {
-q1:"a", q2:"a", q3:"a", q4:"a", q5:"a",
-q6:"a", q7:"a", q8:"a", q9:"a", q10:"a",
-q11:"b", q12:"a", q13:"b", q14:"a", q15:"a",
-q16:"a", q17:"a", q18:"a", q19:"b", q20:"a",
-q21:"a", q22:"a", q23:"a", q24:"a", q25:"a",
-q26:"a", q27:"a", q28:"a", q29:"a", q30:"a",
-q31:"a", q32:"a", q33:"a", q34:"a", q35:"a",
-q36:"a", q37:"a", q38:"a", q39:"a", q40:"a",
-q41:"a", q42:"a", q43:"a", q44:"a", q45:"a",
-q46:"a", q47:"a", q48:"a", q49:"a", q50:"a",
-};
-
-/* ================= AUTO MARK ================= */
-function markExam(){
-    let score = 0;
-
-    for(let q in answers){
-        let selected = document.querySelector(`input[name="${q}"]:checked`);
-        if(selected && selected.value === answers[q]){
-            score += 2; // 50 questions = 100 marks
-        }
-    }
-
-    return score;
-}
-
-/* ================= SUBMIT ================= */
-function submitExam(){
-
-    let score = markExam();
-
-    let record = {
-        name: student,
-        score: score,
-        time: new Date().toLocaleString()
-    };
-
-    let data = JSON.parse(localStorage.getItem("results") || "[]");
-    data.push(record);
-    localStorage.setItem("results", JSON.stringify(data));
-
-    document.getElementById("quiz").style.display = "none";
-
-    document.getElementById("result").innerHTML =
-        "Student: " + student + "<br>" +
-        "Score: " + score + "/100<br>" +
-        "Saved successfully ✔";
-}
-
-/* ================= ADMIN LOGIN ================= */
-function adminLogin(){
-
-    let pass = prompt("Enter admin password:");
-
-    if(pass !== "admin123"){
-        alert("Access denied");
-        return;
-    }
-
-    openAdminPanel();
-}
-
-/* ================= ADMIN PANEL ================= */
-function openAdminPanel(){
-
-    let data = JSON.parse(localStorage.getItem("results") || "[]");
-
-    let html = "<h2>Admin Dashboard (Student Results)</h2>";
-
-    if(data.length === 0){
-        html += "<p>No submissions yet.</p>";
-    }
-
-    data.forEach((s, i) => {
-        html += `
-        <div class="card">
-            <b>Student:</b> ${s.name}<br>
-            <b>Score:</b> ${s.score}/100<br>
-            <b>Time:</b> ${s.time}
+  <header>
+    <div class="brand">🛡️ CEH Certification Practice</div>
+    <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </header>
+
+  <main class="main-container">
+    
+    <div class="info-card">
+      <h2 style="margin-bottom: 0.5rem;">Certified Ethical Hacker (CEH) Exam</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        Answer the multiple-choice questions covering core security domains including SQL Injection, Wireless Networks, Cloud Security, Cryptography, and Mobile/IoT Security. Click <strong>Submit Exam</strong> to calculate your score and review detailed explanations.
+      </p>
+    </div>
+
+    <!-- Results Scoreboard (Hidden until submission) -->
+    <div class="results-card" id="results-summary">
+      <h2 id="pass-fail-title">Results Overview</h2>
+      <p id="feedback-message" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
+      
+      <div class="score-headline">
+        Score: <span id="score-text">0/0</span> (<span id="score-pct">0%</span>)
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div style="color: var(--correct-border);" class="stat-number" id="stat-correct">0</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Correct</div>
         </div>
-        `;
-    });
+        <div class="stat-box">
+          <div style="color: var(--wrong-border);" class="stat-number" id="stat-wrong">0</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Incorrect</div>
+        </div>
+        <div class="stat-box">
+          <div style="color: var(--amber-border);" class="stat-number" id="stat-unanswered">0</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Unanswered</div>
+        </div>
+      </div>
 
-    document.getElementById("result").innerHTML = html;
-}
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterQuestions('all')">Show All</button>
+        <button class="filter-btn" onclick="filterQuestions('incorrect')">Incorrect Only</button>
+        <button class="filter-btn" onclick="filterQuestions('unanswered')">Unanswered Only</button>
+      </div>
+    </div>
 
-</script>
+    <form id="quiz-form" onsubmit="event.preventDefault();">
+      <div id="questions-container"></div>
 
-</body>
-</html>
+      <div class="controls-panel">
+        <button type="button" class="action-btn" id="submitBtn" onclick="submitExam()">Submit Exam</button>
+        <button type="button" class="action-btn reset-btn" id="resetBtn" onclick="resetExam()">Reset Exam</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        "id": 41,
+        "category": "SQL Injection",
+        "question": "What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?",
+        "options": [ "Union-Based SQLi", "Error-Based SQLi", "Blind Time-Based SQLi", "Out-of-Band SQLi" ],
+        "answer": 1,
+        "explanation": "Error-Based SQL Injection intentionally triggers database error messages that reveal confidential database details or query contents inside error responses."
+      },
+      {
+        "id": 42,
+        "category": "SQL Injection",
+        "question": "What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?",
+        "options": [ "Client-side JavaScript input validation", "Parameterized Queries / Prepared Statements", "Base64 encoding all database inputs", "Web Application Firewall (WAF) regex filtering alone" ],
+        "answer": 1,
+        "explanation": "Parameterized queries (Prepared Statements) separate SQL code logic from user parameter data, preventing user inputs from altering the database query structure."
+      },
+      {
+        "id": 43,
+        "category": "Wireless Networks",
+        "question": "Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV), making it crackable within minutes?",
+        "options": [ "WPA2-CCMP", "WEP (Wired Equivalent Privacy)", "WPA3-SAE", "TKIP" ],
+        "answer": 1,
+        "explanation": "WEP uses RC4 with a small 24-bit IV, leading to IV reuse that enables attackers to recover key bytes passively after capturing sufficient packets."
+      },
+      {
+        "id": 44,
+        "category": "Wireless Networks",
+        "question": "An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?",
+        "options": [ "Evil Twin Attack", "Deauthentication Attack", "Bluejacking", "KRACK Attack" ],
+        "answer": 0,
+        "explanation": "An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker."
+      },
+      {
+        "id": 45,
+        "category": "Wireless Networks",
+        "question": "What 802.11 frame type is manipulated by attackers using tools like aireplay-ng to disconnect legitimate client stations from an Access Point without requiring network authentication?",
+        "options": [ "Association Request Frame", "Deauthentication Frame", "Beacon Frame", "Probe Response Frame" ],
+        "answer": 1,
+        "explanation": "Deauthentication frames are management frames in 802.11 (unencrypted unless 802.11w Protected Management Frames are enforced) that can be spoofed to force clients offline."
+      },
+      {
+        "id": 46,
+        "category": "Mobile, IoT, & OT Security",
+        "question": "When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?",
+        "options": [ "classes.dex", "AndroidManifest.xml", "resources.arsc", "META-INF/CERT.SF" ],
+        "answer": 1,
+        "explanation": "AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings."
+      },
+      {
+        "id": 47,
+        "category": "Mobile, IoT, & OT Security",
+        "question": "Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?",
+        "options": [ "CoAP", "MQTT", "Modbus", "BACnet" ],
+        "answer": 1,
+        "explanation": "MQTT (Message Queuing Telemetry Transport) is an ISO standard publish-subscribe messaging protocol designed for constrained IoT devices on TCP port 1883 (8883 for TLS)."
+      },
+      {
+        "id": 48,
+        "category": "Mobile, IoT, & OT Security",
+        "question": "In Industrial Control Systems (ICS/SCADA), which legacy serial communication protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?",
+        "options": [ "Modbus RTU/TCP", "HTTPS", "SSH", "SNMPv3" ],
+        "answer": 0,
+        "explanation": "Modbus protocol was designed without security features, so any device on the network can send raw read/write register commands directly to Programmable Logic Controllers (PLCs)."
+      },
+      {
+        "id": 49,
+        "category": "Cloud Computing",
+        "question": "Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an Infrastructure as a Service (IaaS) deployment model?",
+        "options": [ "Hypervisor patch management", "Guest Operating System patching and application security configurations", "Physical data center rack physical security", "Storage drive hardware decommissioning" ],
+        "answer": 1,
+        "explanation": "In IaaS, the cloud provider manages infrastructure and physical data centers, while the customer remains responsible for OS patching, firewall settings, and applications."
+      },
+      {
+        "id": 50,
+        "category": "Cloud Computing",
+        "question": "What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?",
+        "options": [ "127.0.0.1", "169.254.169.254", "192.168.1.1", "10.0.0.1" ],
+        "answer": 1,
+        "explanation": "The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials."
+      },
+      {
+        "id": 51,
+        "category": "Cryptography",
+        "question": "Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?",
+        "options": [ "DES", "3DES", "AES (Advanced Encryption Standard)", "Blowfish" ],
+        "answer": 2,
+        "explanation": "AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits."
+      },
+      {
+        "id": 52,
+        "category": "Cryptography",
+        "question": "In Public Key Infrastructure (PKI), what is the function of a Digital Signature?",
+        "options": [ "Encrypts the original message using the receiver's public key for confidential transmission", "Provides sender authenticity, non-repudiation, and message integrity using asymmetric cryptography", "Converts plain text into Base64 format", "Generates a symmetric key during SSL/TLS handshakes" ],
+        "answer": 1,
+        "explanation": "A Digital Signature is created using the sender's private key, proving authenticity and integrity while guaranteeing non-repudiation."
+      },
+      {
+        "id": 53,
+        "category": "Cryptography",
+        "question": "Which cryptographic hash function produces a 256-bit output digest and belongs to the Secure Hash Algorithm family?",
+        "options": [ "MD5", "SHA-1", "SHA-256", "RIPEMD-160" ],
+        "answer": 2,
+        "explanation": "SHA-256 belongs to the SHA-2 family and produces a fixed 256-bit (32-byte) output hash length."
+      },
+      {
+        "id": 54,
+        "category": "Scanning Networks",
+        "question": "What type of scan does 'nmap -sU' perform on a target network?",
+        "options": [ "TCP Connect Scan", "UDP Scan", "SCTP INIT Scan", "TCP Idle Scan" ],
+        "answer": 1,
+        "explanation": "'nmap -sU' executes a UDP scan, sending UDP packets to targeted ports to assess whether services like DNS, SNMP, or DHCP are accessible."
+      },
+      {
+        "id": 55,
+        "category": "Web Application Hacking",
+        "question": "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting '\"alg\": \"none\"'. What vulnerability is the attacker exploiting?",
+        "options": [ "JWT Signature Bypass", "SQL Injection in JWT Claims", "XML External Entity Attack", "Cross-Site Scripting" ],
+        "answer": 0,
+        "explanation": "Setting 'alg': 'none' forces unverified JWT tokens through applications that accept unsigned tokens, bypassing signature verification controls."
+      },
+      {
+        "id": 56,
+        "category": "System Hacking",
+        "question": "Which Linux file contains local account user definitions, default shells, and assigned UID/GIDs (without storing encrypted password hashes)?",
+        "options": [ "/etc/shadow", "/etc/passwd", "/etc/sudoers", "/etc/group" ],
+        "answer": 1,
+        "explanation": "/etc/passwd contains account configurations, UIDs, GIDs, and shell paths. Password hashes reside in /etc/shadow."
+      },
+      {
+        "id": 57,
+        "category": "Wireless Networks",
+        "question": "Which modern Wi-Fi security standard replaces WPA2 and introduces Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks?",
+        "options": [ "WEP2", "WPA3", "802.1X Enterprise", "WPA-TKIP" ],
+        "answer": 1,
+        "explanation": "WPA3 introduces SAE (Simultaneous Authentication of Equals / Dragonfly handshake) to prevent offline dictionary attacks on preshared keys."
+      },
+      {
+        "id": 58,
+        "category": "Evading IDS, Firewalls, & Honeypots",
+        "question": "What Nmap option allows an operator to inject fake source IP addresses alongside the real IP address to obscure the scanner's actual origin?",
+        "options": [ "-D (Decoy Scan)", "-S (Spoof IP)", "-g (Source Port)", "--spoof-mac" ],
+        "answer": 0,
+        "explanation": "The '-D' decoy flag blends the real scan traffic among fake IP origins, making it difficult for network analysts to isolate the real scanner IP."
+      },
+      {
+        "id": 59,
+        "category": "Cloud Computing",
+        "question": "Which cloud security risk occurs when an attacker obtains persistent control over cloud management console API keys or root user credentials?",
+        "options": [ "Control Plane Compromise / Account Takeover", "Side-channel VM escape", "BGP Route Leaking", "Subnet IP Conflict" ],
+        "answer": 0,
+        "explanation": "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and billing."
+      }
+    ];
+
+    let submitted = false;
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      questions.forEach((q, index) => {
+        const qCard = document.createEle
