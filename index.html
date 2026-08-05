@@ -173,7 +173,7 @@
 
       <!-- Question 1 -->
       <div class="question-card" id="q-card-1" data-answer="0">
-        <div class="q-header"><span class="q-meta">Question 1 of 5 • SQL Injection</span></div>
+        <div class="q-header"><span class="q-meta">Question 1 of 20 • SQL Injection</span></div>
         <div class="q-text">Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?</div>
         <div class="options-list">
           <label class="option-label"><input type="radio" name="q1" value="0"> <span>' OR '1'='1</span></label>
@@ -188,118 +188,188 @@
 
       <!-- Question 2 -->
       <div class="question-card" id="q-card-2" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 2 of 5 • Wireless Networks</span></div>
-        <div class="q-text">An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?</div>
+        <div class="q-header"><span class="q-meta">Question 2 of 20 • SQL Injection</span></div>
+        <div class="q-text">What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?</div>
         <div class="options-list">
-          <label class="option-label"><input type="radio" name="q2" value="0"> <span>Deauthentication Attack</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="1"> <span>Evil Twin Attack</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="2"> <span>Bluejacking</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="3"> <span>KRACK Attack</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="0"> <span>Union-Based SQLi</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="1"> <span>Error-Based SQLi</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="2"> <span>Blind Time-Based SQLi</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="3"> <span>Out-of-Band SQLi</span></label>
         </div>
         <div class="explanation-box" id="exp-2">
-          <strong>Explanation:</strong> An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker.
+          <strong>Explanation:</strong> Error-Based SQL Injection intentionally triggers database error messages that reveal confidential system table details.
         </div>
       </div>
 
       <!-- Question 3 -->
       <div class="question-card" id="q-card-3" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 3 of 5 • Mobile & IoT Security</span></div>
-        <div class="q-text">When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?</div>
+        <div class="q-header"><span class="q-meta">Question 3 of 20 • SQL Injection</span></div>
+        <div class="q-text">What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?</div>
         <div class="options-list">
-          <label class="option-label"><input type="radio" name="q3" value="0"> <span>classes.dex</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="1"> <span>AndroidManifest.xml</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="2"> <span>resources.arsc</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="3"> <span>META-INF/CERT.SF</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="0"> <span>Client-side JavaScript input validation</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="1"> <span>Parameterized Queries / Prepared Statements</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="2"> <span>Base64 encoding all database inputs</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="3"> <span>Web Application Firewall (WAF) regex filtering alone</span></label>
         </div>
         <div class="explanation-box" id="exp-3">
-          <strong>Explanation:</strong> AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings.
+          <strong>Explanation:</strong> Parameterized queries separate query structure from user parameters, preventing malicious code execution.
         </div>
       </div>
 
       <!-- Question 4 -->
       <div class="question-card" id="q-card-4" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 4 of 5 • Cloud Computing</span></div>
-        <div class="q-text">What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?</div>
+        <div class="q-header"><span class="q-meta">Question 4 of 20 • Wireless Networks</span></div>
+        <div class="q-text">Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV)?</div>
         <div class="options-list">
-          <label class="option-label"><input type="radio" name="q4" value="0"> <span>127.0.0.1</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="1"> <span>169.254.169.254</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="2"> <span>192.168.1.1</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="3"> <span>10.0.0.1</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="0"> <span>WPA2-CCMP</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="1"> <span>WEP (Wired Equivalent Privacy)</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="2"> <span>WPA3-SAE</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="3"> <span>TKIP</span></label>
         </div>
         <div class="explanation-box" id="exp-4">
-          <strong>Explanation:</strong> The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials.
+          <strong>Explanation:</strong> WEP uses RC4 with a small 24-bit IV, leading to rapid key recovery after collecting sufficient packets.
         </div>
       </div>
 
       <!-- Question 5 -->
-      <div class="question-card" id="q-card-5" data-answer="2">
-        <div class="q-header"><span class="q-meta">Question 5 of 5 • Cryptography</span></div>
-        <div class="q-text">Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?</div>
+      <div class="question-card" id="q-card-5" data-answer="0">
+        <div class="q-header"><span class="q-meta">Question 5 of 20 • Wireless Networks</span></div>
+        <div class="q-text">An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network. What is this attack called?</div>
         <div class="options-list">
-          <label class="option-label"><input type="radio" name="q5" value="0"> <span>DES</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="1"> <span>3DES</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="2"> <span>AES (Advanced Encryption Standard)</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="3"> <span>Blowfish</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="0"> <span>Evil Twin Attack</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="1"> <span>Deauthentication Attack</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="2"> <span>Bluejacking</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="3"> <span>KRACK Attack</span></label>
         </div>
         <div class="explanation-box" id="exp-5">
-          <strong>Explanation:</strong> AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits.
+          <strong>Explanation:</strong> An Evil Twin mimics a trusted access point to trick devices into connecting through the attacker.
         </div>
       </div>
 
-      <div class="controls-panel">
-        <button type="button" class="action-btn" onclick="submitExam()">Submit Exam</button>
+      <!-- Question 6 -->
+      <div class="question-card" id="q-card-6" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 6 of 20 • Wireless Networks</span></div>
+        <div class="q-text">What 802.11 frame type is manipulated by tools like aireplay-ng to force disconnect client stations from an Access Point?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q6" value="0"> <span>Association Request Frame</span></label>
+          <label class="option-label"><input type="radio" name="q6" value="1"> <span>Deauthentication Frame</span></label>
+          <label class="option-label"><input type="radio" name="q6" value="2"> <span>Beacon Frame</span></label>
+          <label class="option-label"><input type="radio" name="q6" value="3"> <span>Probe Response Frame</span></label>
+        </div>
+        <div class="explanation-box" id="exp-6">
+          <strong>Explanation:</strong> Unencrypted 802.11 deauthentication management frames can be spoofed to knock target clients offline.
+        </div>
       </div>
-    </form>
-  </main>
 
-  <script>
-    function toggleTheme() {
-      const body = document.body;
-      if (body.getAttribute('data-theme') === 'dark') {
-        body.removeAttribute('data-theme');
-      } else {
-        body.setAttribute('data-theme', 'dark');
-      }
-    }
+      <!-- Question 7 -->
+      <div class="question-card" id="q-card-7" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 7 of 20 • Mobile & IoT Security</span></div>
+        <div class="q-text">When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, components, and intent filters?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q7" value="0"> <span>classes.dex</span></label>
+          <label class="option-label"><input type="radio" name="q7" value="1"> <span>AndroidManifest.xml</span></label>
+          <label class="option-label"><input type="radio" name="q7" value="2"> <span>resources.arsc</span></label>
+          <label class="option-label"><input type="radio" name="q7" value="3"> <span>META-INF/CERT.SF</span></label>
+        </div>
+        <div class="explanation-box" id="exp-7">
+          <strong>Explanation:</strong> AndroidManifest.xml outlines declared permissions, components, entry points, and broad security settings.
+        </div>
+      </div>
 
-    function submitExam() {
-      let score = 0;
-      const total = 5;
+      <!-- Question 8 -->
+      <div class="question-card" id="q-card-8" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 8 of 20 • Mobile & IoT Security</span></div>
+        <div class="q-text">Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q8" value="0"> <span>CoAP</span></label>
+          <label class="option-label"><input type="radio" name="q8" value="1"> <span>MQTT</span></label>
+          <label class="option-label"><input type="radio" name="q8" value="2"> <span>Modbus</span></label>
+          <label class="option-label"><input type="radio" name="q8" value="3"> <span>BACnet</span></label>
+        </div>
+        <div class="explanation-box" id="exp-8">
+          <strong>Explanation:</strong> MQTT is standard for constrained IoT devices on port 1883 (or 8883 over TLS).
+        </div>
+      </div>
 
-      for (let i = 1; i <= total; i++) {
-        const card = document.getElementById(`q-card-${i}`);
-        const correctAnswer = parseInt(card.getAttribute('data-answer'));
-        const selected = document.querySelector(`input[name="q${i}"]:checked`);
-        const labels = card.querySelectorAll('.option-label');
-        const exp = document.getElementById(`exp-${i}`);
+      <!-- Question 9 -->
+      <div class="question-card" id="q-card-9" data-answer="0">
+        <div class="q-header"><span class="q-meta">Question 9 of 20 • OT & SCADA Security</span></div>
+        <div class="q-text">In Industrial Control Systems (ICS/SCADA), which legacy protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q9" value="0"> <span>Modbus RTU/TCP</span></label>
+          <label class="option-label"><input type="radio" name="q9" value="1"> <span>HTTPS</span></label>
+          <label class="option-label"><input type="radio" name="q9" value="2"> <span>SSH</span></label>
+          <label class="option-label"><input type="radio" name="q9" value="3"> <span>SNMPv3</span></label>
+        </div>
+        <div class="explanation-box" id="exp-9">
+          <strong>Explanation:</strong> Modbus lacks native authentication, allowing raw read/write commands to be issued directly to PLCs.
+        </div>
+      </div>
 
-        exp.style.display = 'block';
+      <!-- Question 10 -->
+      <div class="question-card" id="q-card-10" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 10 of 20 • Cloud Computing</span></div>
+        <div class="q-text">Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an IaaS deployment model?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q10" value="0"> <span>Hypervisor patch management</span></label>
+          <label class="option-label"><input type="radio" name="q10" value="1"> <span>Guest Operating System patching and app security</span></label>
+          <label class="option-label"><input type="radio" name="q10" value="2"> <span>Physical data center rack security</span></label>
+          <label class="option-label"><input type="radio" name="q10" value="3"> <span>Storage drive hardware decommissioning</span></label>
+        </div>
+        <div class="explanation-box" id="exp-10">
+          <strong>Explanation:</strong> In IaaS, customers remain responsible for guest OS maintenance, firewall rules, and application logic.
+        </div>
+      </div>
 
-        labels.forEach((label, idx) => {
-          if (idx === correctAnswer) {
-            label.classList.add('correct-answer');
-          }
-          if (selected && parseInt(selected.value) === idx && idx !== correctAnswer) {
-            label.classList.add('wrong-selection');
-          }
-        });
+      <!-- Question 11 -->
+      <div class="question-card" id="q-card-11" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 11 of 20 • Cloud Computing</span></div>
+        <div class="q-text">What special link-local IP address is queried inside cloud metadata endpoints to retrieve temporary IAM instance credentials?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q11" value="0"> <span>127.0.0.1</span></label>
+          <label class="option-label"><input type="radio" name="q11" value="1"> <span>169.254.169.254</span></label>
+          <label class="option-label"><input type="radio" name="q11" value="2"> <span>192.168.1.1</span></label>
+          <label class="option-label"><input type="radio" name="q11" value="3"> <span>10.0.0.1</span></label>
+        </div>
+        <div class="explanation-box" id="exp-11">
+          <strong>Explanation:</strong> The Link-Local address 169.254.169.254 hosts the Instance Metadata Service (IMDS).
+        </div>
+      </div>
 
-        if (selected && parseInt(selected.value) === correctAnswer) {
-          score++;
-        }
-      }
+      <!-- Question 12 -->
+      <div class="question-card" id="q-card-12" data-answer="2">
+        <div class="q-header"><span class="q-meta">Question 12 of 20 • Cryptography</span></div>
+        <div class="q-text">Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q12" value="0"> <span>DES</span></label>
+          <label class="option-label"><input type="radio" name="q12" value="1"> <span>3DES</span></label>
+          <label class="option-label"><input type="radio" name="q12" value="2"> <span>AES (Advanced Encryption Standard)</span></label>
+          <label class="option-label"><input type="radio" name="q12" value="3"> <span>Blowfish</span></label>
+        </div>
+        <div class="explanation-box" id="exp-12">
+          <strong>Explanation:</strong> AES operates on 128-bit block sizes with key lengths of 128, 192, or 256 bits.
+        </div>
+      </div>
 
-      const results = document.getElementById('results-summary');
-      const scoreText = document.getElementById('score-text');
-      const passTitle = document.getElementById('pass-fail-title');
+      <!-- Question 13 -->
+      <div class="question-card" id="q-card-13" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 13 of 20 • Cryptography</span></div>
+        <div class="q-text">In Public Key Infrastructure (PKI), what is the primary security function of a Digital Signature?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q13" value="0"> <span>Encrypts the message using receiver public key</span></label>
+          <label class="option-label"><input type="radio" name="q13" value="1"> <span>Provides authenticity, non-repudiation, and message integrity</span></label>
+          <label class="option-label"><input type="radio" name="q13" value="2"> <span>Converts plain text into Base64 format</span></label>
+          <label class="option-label"><input type="radio" name="q13" value="3"> <span>Generates symmetric keys during SSL handshakes</span></label>
+        </div>
+        <div class="explanation-box" id="exp-13">
+          <strong>Explanation:</strong> Signed with the sender's private key, digital signatures enforce authenticity, integrity, and non-repudiation.
+        </div>
+      </div>
 
-      results.style.display = 'block';
-      scoreText.innerText = `Score: ${score} / ${total} (${(score/total)*100}%)`;
-      passTitle.innerText = score >= 4 ? "🎉 Passed!" : "⚠️ Practice Recommended";
-      
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  </script>
-</body>
-        </html>
-            
+      <!-- Question 14 -->
+      <div class="question-card" id="q-card-14" data-answer="2">
+        <div class="q-header"><span class="q-meta">Question 14 of 20 • Cryptography</span></div>
+        <div class="q-text">Which cryptographic hash function produces a 256-bit output digest and belongs to the SHA-2 family?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q14" value="0"> <span>MD5</span></label>
+          <label class="option-label"><input type="radio" name="q14" value="1"
