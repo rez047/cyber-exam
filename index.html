@@ -13,20 +13,13 @@
       --border-color: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      
       --correct-bg: #dcfce7;
       --correct-border: #16a34a;
       --correct-text: #15803d;
-      
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
       --wrong-text: #b91c1c;
-      
-      --amber-bg: #fef3c7;
-      --amber-border: #d97706;
-      --amber-text: #b45309;
-
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
 
     [data-theme="dark"] {
@@ -37,30 +30,21 @@
       --border-color: #334155;
       --primary: #3b82f6;
       --primary-hover: #60a5fa;
-
       --correct-bg: #064e3b;
       --correct-border: #22c55e;
       --correct-text: #86efac;
-
       --wrong-bg: #7f1d1d;
       --wrong-border: #ef4444;
       --wrong-text: #fca5a5;
-
-      --amber-bg: #78350f;
-      --amber-border: #f59e0b;
-      --amber-text: #fde68a;
-
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg-color);
       color: var(--text-main);
       line-height: 1.5;
       padding-bottom: 60px;
-      transition: background-color 0.3s, color 0.3s;
     }
 
     header {
@@ -73,26 +57,21 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: var(--shadow);
     }
 
-    .brand { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-    
-    .theme-toggle-btn {
+    .brand { font-size: 1.25rem; font-weight: 700; }
+    .theme-btn {
       background: transparent;
       border: 1px solid var(--border-color);
       color: var(--text-main);
       padding: 0.5rem 1rem;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: 500;
-      transition: all 0.2s;
     }
-    .theme-toggle-btn:hover { background-color: var(--border-color); }
 
     .main-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
 
-    .info-card {
+    .info-card, .results-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
@@ -101,42 +80,7 @@
       box-shadow: var(--shadow);
     }
 
-    .results-card {
-      display: none;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .score-headline { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin: 1rem 0;
-    }
-    .stat-box {
-      border: 1px solid var(--border-color);
-      padding: 0.75rem;
-      border-radius: 8px;
-    }
-    .stat-number { font-size: 1.25rem; font-weight: 700; }
-
-    .filter-group { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
-    .filter-btn {
-      border: 1px solid var(--border-color);
-      background: transparent;
-      color: var(--text-main);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.875rem;
-    }
-    .filter-btn.active { background-color: var(--primary); color: white; border-color: var(--primary); }
+    .results-card { display: none; text-align: center; }
 
     .question-card {
       background-color: var(--card-bg);
@@ -145,7 +89,6 @@
       padding: 1.5rem;
       margin-bottom: 1.25rem;
       box-shadow: var(--shadow);
-      transition: border-color 0.2s;
     }
 
     .q-header {
@@ -156,17 +99,7 @@
     }
 
     .q-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-    
-    .badge {
-      display: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
     .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
-
     .options-list { display: flex; flex-direction: column; gap: 0.5rem; }
 
     .option-label {
@@ -177,10 +110,8 @@
       border: 1px solid var(--border-color);
       border-radius: 8px;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s;
     }
-    .option-label:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--primary); }
-    .option-label.disabled { cursor: not-allowed; }
+    .option-label:hover { border-color: var(--primary); }
 
     .option-label.correct-answer {
       background-color: var(--correct-bg) !important;
@@ -193,7 +124,6 @@
       border-color: var(--wrong-border) !important;
       color: var(--wrong-text) !important;
     }
-    .option-label.unanswered-highlight { border-style: dashed; }
 
     .explanation-box {
       display: none;
@@ -204,13 +134,8 @@
       border-left: 4px solid var(--primary);
       font-size: 0.9rem;
     }
-    [data-theme="dark"] .explanation-box { background-color: rgba(255, 255, 255, 0.03); }
 
-    .controls-panel {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
+    .controls-panel { text-align: center; margin-top: 2rem; }
     .action-btn {
       background-color: var(--primary);
       color: white;
@@ -220,240 +145,161 @@
       font-weight: 600;
       border-radius: 8px;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: background-color 0.2s, transform 0.1s;
     }
-    .action-btn:hover { background-color: var(--primary-hover); }
-    .action-btn:active { transform: scale(0.98); }
-    .action-btn.reset-btn { background-color: var(--text-muted); display: none; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">🛡️ CEH Certification Practice</div>
-    <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
   </header>
 
   <main class="main-container">
     
     <div class="info-card">
-      <h2 style="margin-bottom: 0.5rem;">Certified Ethical Hacker (CEH) Exam</h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">
+      <h2>Certified Ethical Hacker (CEH) Exam</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">
         Answer the multiple-choice questions covering core security domains including SQL Injection, Wireless Networks, Cloud Security, Cryptography, and Mobile/IoT Security. Click <strong>Submit Exam</strong> to calculate your score and review detailed explanations.
       </p>
     </div>
 
     <div class="results-card" id="results-summary">
       <h2 id="pass-fail-title">Results Overview</h2>
-      <p id="feedback-message" style="color: var(--text-muted); margin-bottom: 1rem;"></p>
-      
-      <div class="score-headline">
-        Score: <span id="score-text">0/0</span> (<span id="score-pct">0%</span>)
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div style="color: var(--correct-border);" class="stat-number" id="stat-correct">0</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Correct</div>
-        </div>
-        <div class="stat-box">
-          <div style="color: var(--wrong-border);" class="stat-number" id="stat-wrong">0</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Incorrect</div>
-        </div>
-        <div class="stat-box">
-          <div style="color: var(--amber-border);" class="stat-number" id="stat-unanswered">0</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Unanswered</div>
-        </div>
-      </div>
-
-      <div class="filter-group">
-        <button class="filter-btn active" onclick="filterQuestions('all', event)">Show All</button>
-        <button class="filter-btn" onclick="filterQuestions('incorrect', event)">Incorrect Only</button>
-        <button class="filter-btn" onclick="filterQuestions('unanswered', event)">Unanswered Only</button>
-      </div>
+      <p id="score-text" style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0;"></p>
     </div>
 
-    <form id="quiz-form" onsubmit="event.preventDefault();">
-      <div id="questions-container"></div>
+    <form id="quiz-form">
+
+      <!-- Question 1 -->
+      <div class="question-card" id="q-card-1" data-answer="0">
+        <div class="q-header"><span class="q-meta">Question 1 of 5 • SQL Injection</span></div>
+        <div class="q-text">Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q1" value="0"> <span>' OR '1'='1</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="1"> <span>' AND 1=2</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="2"> <span>|| id</span></label>
+          <label class="option-label"><input type="radio" name="q1" value="3"> <span>UNION SELECT NULL</span></label>
+        </div>
+        <div class="explanation-box" id="exp-1">
+          <strong>Explanation:</strong> ' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic.
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="question-card" id="q-card-2" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 2 of 5 • Wireless Networks</span></div>
+        <div class="q-text">An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q2" value="0"> <span>Deauthentication Attack</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="1"> <span>Evil Twin Attack</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="2"> <span>Bluejacking</span></label>
+          <label class="option-label"><input type="radio" name="q2" value="3"> <span>KRACK Attack</span></label>
+        </div>
+        <div class="explanation-box" id="exp-2">
+          <strong>Explanation:</strong> An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker.
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="question-card" id="q-card-3" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 3 of 5 • Mobile & IoT Security</span></div>
+        <div class="q-text">When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q3" value="0"> <span>classes.dex</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="1"> <span>AndroidManifest.xml</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="2"> <span>resources.arsc</span></label>
+          <label class="option-label"><input type="radio" name="q3" value="3"> <span>META-INF/CERT.SF</span></label>
+        </div>
+        <div class="explanation-box" id="exp-3">
+          <strong>Explanation:</strong> AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings.
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="question-card" id="q-card-4" data-answer="1">
+        <div class="q-header"><span class="q-meta">Question 4 of 5 • Cloud Computing</span></div>
+        <div class="q-text">What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q4" value="0"> <span>127.0.0.1</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="1"> <span>169.254.169.254</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="2"> <span>192.168.1.1</span></label>
+          <label class="option-label"><input type="radio" name="q4" value="3"> <span>10.0.0.1</span></label>
+        </div>
+        <div class="explanation-box" id="exp-4">
+          <strong>Explanation:</strong> The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials.
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="question-card" id="q-card-5" data-answer="2">
+        <div class="q-header"><span class="q-meta">Question 5 of 5 • Cryptography</span></div>
+        <div class="q-text">Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q5" value="0"> <span>DES</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="1"> <span>3DES</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="2"> <span>AES (Advanced Encryption Standard)</span></label>
+          <label class="option-label"><input type="radio" name="q5" value="3"> <span>Blowfish</span></label>
+        </div>
+        <div class="explanation-box" id="exp-5">
+          <strong>Explanation:</strong> AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits.
+        </div>
+      </div>
 
       <div class="controls-panel">
-        <button type="button" class="action-btn" id="submitBtn" onclick="submitExam()">Submit Exam</button>
-        <button type="button" class="action-btn reset-btn" id="resetBtn" onclick="resetExam()">Reset Exam</button>
+        <button type="button" class="action-btn" onclick="submitExam()">Submit Exam</button>
       </div>
     </form>
   </main>
 
   <script>
-    const questions = [
-      {
-        id: 1,
-        category: "SQL Injection",
-        question: "Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?",
-        options: [ "' OR '1'='1", "' AND 1=2", "|| id", "UNION SELECT NULL" ],
-        answer: 0,
-        explanation: "' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic."
-      },
-      {
-        id: 2,
-        category: "SQL Injection",
-        question: "What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?",
-        options: [ "Union-Based SQLi", "Error-Based SQLi", "Blind Time-Based SQLi", "Out-of-Band SQLi" ],
-        answer: 1,
-        explanation: "Error-Based SQL Injection intentionally triggers database error messages that reveal confidential database details or query contents inside error responses."
-      },
-      {
-        id: 3,
-        category: "SQL Injection",
-        question: "What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?",
-        options: [ "Client-side JavaScript input validation", "Parameterized Queries / Prepared Statements", "Base64 encoding all database inputs", "Web Application Firewall (WAF) regex filtering alone" ],
-        answer: 1,
-        explanation: "Parameterized queries (Prepared Statements) separate SQL code logic from user parameter data, preventing user inputs from altering the database query structure."
-      },
-      {
-        id: 4,
-        category: "Wireless Networks",
-        question: "Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV), making it crackable within minutes?",
-        options: [ "WPA2-CCMP", "WEP (Wired Equivalent Privacy)", "WPA3-SAE", "TKIP" ],
-        answer: 1,
-        explanation: "WEP uses RC4 with a small 24-bit IV, leading to IV reuse that enables attackers to recover key bytes passively after capturing sufficient packets."
-      },
-      {
-        id: 5,
-        category: "Wireless Networks",
-        question: "An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?",
-        options: [ "Evil Twin Attack", "Deauthentication Attack", "Bluejacking", "KRACK Attack" ],
-        answer: 0,
-        explanation: "An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker."
-      },
-      {
-        id: 6,
-        category: "Wireless Networks",
-        question: "What 802.11 frame type is manipulated by attackers using tools like aireplay-ng to disconnect legitimate client stations from an Access Point without requiring network authentication?",
-        options: [ "Association Request Frame", "Deauthentication Frame", "Beacon Frame", "Probe Response Frame" ],
-        answer: 1,
-        explanation: "Deauthentication frames are management frames in 802.11 (unencrypted unless 802.11w Protected Management Frames are enforced) that can be spoofed to force clients offline."
-      },
-      {
-        id: 7,
-        category: "Mobile & IoT Security",
-        question: "When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?",
-        options: [ "classes.dex", "AndroidManifest.xml", "resources.arsc", "META-INF/CERT.SF" ],
-        answer: 1,
-        explanation: "AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings."
-      },
-      {
-        id: 8,
-        category: "Mobile & IoT Security",
-        question: "Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?",
-        options: [ "CoAP", "MQTT", "Modbus", "BACnet" ],
-        answer: 1,
-        explanation: "MQTT (Message Queuing Telemetry Transport) is an ISO standard publish-subscribe messaging protocol designed for constrained IoT devices on TCP port 1883 (8883 for TLS)."
-      },
-      {
-        id: 9,
-        category: "OT & SCADA Security",
-        question: "In Industrial Control Systems (ICS/SCADA), which legacy serial communication protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?",
-        options: [ "Modbus RTU/TCP", "HTTPS", "SSH", "SNMPv3" ],
-        answer: 0,
-        explanation: "Modbus protocol was designed without security features, so any device on the network can send raw read/write register commands directly to Programmable Logic Controllers (PLCs)."
-      },
-      {
-        id: 10,
-        category: "Cloud Computing",
-        question: "Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an Infrastructure as a Service (IaaS) deployment model?",
-        options: [ "Hypervisor patch management", "Guest Operating System patching and application security configurations", "Physical data center rack physical security", "Storage drive hardware decommissioning" ],
-        answer: 1,
-        explanation: "In IaaS, the cloud provider manages infrastructure and physical data centers, while the customer remains responsible for OS patching, firewall settings, and applications."
-      },
-      {
-        id: 11,
-        category: "Cloud Computing",
-        question: "What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?",
-        options: [ "127.0.0.1", "169.254.169.254", "192.168.1.1", "10.0.0.1" ],
-        answer: 1,
-        explanation: "The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials."
-      },
-      {
-        id: 12,
-        category: "Cryptography",
-        question: "Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?",
-        options: [ "DES", "3DES", "AES (Advanced Encryption Standard)", "Blowfish" ],
-        answer: 2,
-        explanation: "AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits."
-      },
-      {
-        id: 13,
-        category: "Cryptography",
-        question: "In Public Key Infrastructure (PKI), what is the function of a Digital Signature?",
-        options: [ "Encrypts the original message using the receiver's public key for confidential transmission", "Provides sender authenticity, non-repudiation, and message integrity using asymmetric cryptography", "Converts plain text into Base64 format", "Generates a symmetric key during SSL/TLS handshakes" ],
-        answer: 1,
-        explanation: "A Digital Signature is created using the sender's private key, proving authenticity and integrity while guaranteeing non-repudiation."
-      },
-      {
-        id: 14,
-        category: "Cryptography",
-        question: "Which cryptographic hash function produces a 256-bit output digest and belongs to the Secure Hash Algorithm family?",
-        options: [ "MD5", "SHA-1", "SHA-256", "RIPEMD-160" ],
-        answer: 2,
-        explanation: "SHA-256 belongs to the SHA-2 family and produces a fixed 256-bit (32-byte) output hash length."
-      },
-      {
-        id: 15,
-        category: "Scanning Networks",
-        question: "What type of scan does 'nmap -sU' perform on a target network?",
-        options: [ "TCP Connect Scan", "UDP Scan", "SCTP INIT Scan", "TCP Idle Scan" ],
-        answer: 1,
-        explanation: "'nmap -sU' executes a UDP scan, sending UDP packets to targeted ports to assess whether services like DNS, SNMP, or DHCP are accessible."
-      },
-      {
-        id: 16,
-        category: "Web Application Hacking",
-        question: "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting 'alg': 'none'. What vulnerability is the attacker exploiting?",
-        options: [ "JWT Signature Bypass", "SQL Injection in JWT Claims", "XML External Entity Attack", "Cross-Site Scripting" ],
-        answer: 0,
-        explanation: "Setting 'alg': 'none' forces unverified JWT tokens through applications that accept unsigned tokens, bypassing signature verification controls."
-      },
-      {
-        id: 17,
-        category: "System Hacking",
-        question: "Which Linux file contains local account user definitions, default shells, and assigned UID/GIDs (without storing encrypted password hashes)?",
-        options: [ "/etc/shadow", "/etc/passwd", "/etc/sudoers", "/etc/group" ],
-        answer: 1,
-        explanation: "/etc/passwd contains account configurations, UIDs, GIDs, and shell paths. Password hashes reside in /etc/shadow."
-      },
-      {
-        id: 18,
-        category: "Wireless Networks",
-        question: "Which modern Wi-Fi security standard replaces WPA2 and introduces Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks?",
-        options: [ "WEP2", "WPA3", "802.1X Enterprise", "WPA-TKIP" ],
-        answer: 1,
-        explanation: "WPA3 introduces SAE (Simultaneous Authentication of Equals / Dragonfly handshake) to prevent offline dictionary attacks on preshared keys."
-      },
-      {
-        id: 19,
-        category: "Evading IDS & Firewalls",
-        question: "What Nmap option allows an operator to inject fake source IP addresses alongside the real IP address to obscure the scanner's actual origin?",
-        options: [ "-D (Decoy Scan)", "-S (Spoof IP)", "-g (Source Port)", "--spoof-mac" ],
-        answer: 0,
-        explanation: "The '-D' decoy flag blends the real scan traffic among fake IP origins, making it difficult for network analysts to isolate the real scanner IP."
-      },
-      {
-        id: 20,
-        category: "Cloud Computing",
-        question: "Which cloud security risk occurs when an attacker obtains persistent control over cloud management console API keys or root user credentials?",
-        options: [ "Control Plane Compromise / Account Takeover", "Side-channel VM escape", "BGP Route Leaking", "Subnet IP Conflict" ],
-        answer: 0,
-        explanation: "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and billing."
+    function toggleTheme() {
+      const body = document.body;
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+      } else {
+        body.setAttribute('data-theme', 'dark');
       }
-    ];
+    }
 
-    let submitted = false;
+    function submitExam() {
+      let score = 0;
+      const total = 5;
 
-    function renderQuestions() {
-      const container = document.getElementById('questions-container');
-      if (!container) return;
-      container.innerHTML = '';
+      for (let i = 1; i <= total; i++) {
+        const card = document.getElementById(`q-card-${i}`);
+        const correctAnswer = parseInt(card.getAttribute('data-answer'));
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const labels = card.querySelectorAll('.option-label');
+        const exp = document.getElementById(`exp-${i}`);
 
-      questions.forEach((q, index) => {
-        const qCar
+        exp.style.display = 'block';
+
+        labels.forEach((label, idx) => {
+          if (idx === correctAnswer) {
+            label.classList.add('correct-answer');
+          }
+          if (selected && parseInt(selected.value) === idx && idx !== correctAnswer) {
+            label.classList.add('wrong-selection');
+          }
+        });
+
+        if (selected && parseInt(selected.value) === correctAnswer) {
+          score++;
+        }
+      }
+
+      const results = document.getElementById('results-summary');
+      const scoreText = document.getElementById('score-text');
+      const passTitle = document.getElementById('pass-fail-title');
+
+      results.style.display = 'block';
+      scoreText.innerText = `Score: ${score} / ${total} (${(score/total)*100}%)`;
+      passTitle.innerText = score >= 4 ? "🎉 Passed!" : "⚠️ Practice Recommended";
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+        </html>
+            
