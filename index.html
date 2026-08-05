@@ -287,161 +287,173 @@
   <script>
     const questions = [
       {
-        "id": 40,
-        "category": "SQL Injection",
-        "question": "Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?",
-        "options": [ "' OR '1'='1", "' AND 1=2", "|| id", "UNION SELECT NULL" ],
-        "answer": 0,
-        "explanation": "' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic."
+        id: 1,
+        category: "SQL Injection",
+        question: "Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?",
+        options: [ "' OR '1'='1", "' AND 1=2", "|| id", "UNION SELECT NULL" ],
+        answer: 0,
+        explanation: "' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic."
       },
       {
-        "id": 41,
-        "category": "SQL Injection",
-        "question": "What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?",
-        "options": [ "Union-Based SQLi", "Error-Based SQLi", "Blind Time-Based SQLi", "Out-of-Band SQLi" ],
-        "answer": 1,
-        "explanation": "Error-Based SQL Injection intentionally triggers database error messages that reveal confidential database details or query contents inside error responses."
+        id: 2,
+        category: "SQL Injection",
+        question: "What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?",
+        options: [ "Union-Based SQLi", "Error-Based SQLi", "Blind Time-Based SQLi", "Out-of-Band SQLi" ],
+        answer: 1,
+        explanation: "Error-Based SQL Injection intentionally triggers database error messages that reveal confidential database details or query contents inside error responses."
       },
       {
-        "id": 42,
-        "category": "SQL Injection",
-        "question": "What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?",
-        "options": [ "Client-side JavaScript input validation", "Parameterized Queries / Prepared Statements", "Base64 encoding all database inputs", "Web Application Firewall (WAF) regex filtering alone" ],
-        "answer": 1,
-        "explanation": "Parameterized queries (Prepared Statements) separate SQL code logic from user parameter data, preventing user inputs from altering the database query structure."
+        id: 3,
+        category: "SQL Injection",
+        question: "What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?",
+        options: [ "Client-side JavaScript input validation", "Parameterized Queries / Prepared Statements", "Base64 encoding all database inputs", "Web Application Firewall (WAF) regex filtering alone" ],
+        answer: 1,
+        explanation: "Parameterized queries (Prepared Statements) separate SQL code logic from user parameter data, preventing user inputs from altering the database query structure."
       },
       {
-        "id": 43,
-        "category": "Wireless Networks",
-        "question": "Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV), making it crackable within minutes?",
-        "options": [ "WPA2-CCMP", "WEP (Wired Equivalent Privacy)", "WPA3-SAE", "TKIP" ],
-        "answer": 1,
-        "explanation": "WEP uses RC4 with a small 24-bit IV, leading to IV reuse that enables attackers to recover key bytes passively after capturing sufficient packets."
+        id: 4,
+        category: "Wireless Networks",
+        question: "Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV), making it crackable within minutes?",
+        options: [ "WPA2-CCMP", "WEP (Wired Equivalent Privacy)", "WPA3-SAE", "TKIP" ],
+        answer: 1,
+        explanation: "WEP uses RC4 with a small 24-bit IV, leading to IV reuse that enables attackers to recover key bytes passively after capturing sufficient packets."
       },
       {
-        "id": 44,
-        "category": "Wireless Networks",
-        "question": "An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?",
-        "options": [ "Evil Twin Attack", "Deauthentication Attack", "Bluejacking", "KRACK Attack" ],
-        "answer": 0,
-        "explanation": "An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker."
+        id: 5,
+        category: "Wireless Networks",
+        question: "An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network to intercept user credentials. What is this attack called?",
+        options: [ "Evil Twin Attack", "Deauthentication Attack", "Bluejacking", "KRACK Attack" ],
+        answer: 0,
+        explanation: "An Evil Twin is a rogue AP configured to mimic a legitimate network's SSID and settings, tricking wireless devices into connecting through the attacker."
       },
       {
-        "id": 45,
-        "category": "Wireless Networks",
-        "question": "What 802.11 frame type is manipulated by attackers using tools like aireplay-ng to disconnect legitimate client stations from an Access Point without requiring network authentication?",
-        "options": [ "Association Request Frame", "Deauthentication Frame", "Beacon Frame", "Probe Response Frame" ],
-        "answer": 1,
-        "explanation": "Deauthentication frames are management frames in 802.11 (unencrypted unless 802.11w Protected Management Frames are enforced) that can be spoofed to force clients offline."
+        id: 6,
+        category: "Wireless Networks",
+        question: "What 802.11 frame type is manipulated by attackers using tools like aireplay-ng to disconnect legitimate client stations from an Access Point without requiring network authentication?",
+        options: [ "Association Request Frame", "Deauthentication Frame", "Beacon Frame", "Probe Response Frame" ],
+        answer: 1,
+        explanation: "Deauthentication frames are management frames in 802.11 (unencrypted unless 802.11w Protected Management Frames are enforced) that can be spoofed to force clients offline."
       },
       {
-        "id": 46,
-        "category": "Mobile, IoT, & OT Security",
-        "question": "When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?",
-        "options": [ "classes.dex", "AndroidManifest.xml", "resources.arsc", "META-INF/CERT.SF" ],
-        "answer": 1,
-        "explanation": "AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings."
+        id: 7,
+        category: "Mobile & IoT Security",
+        question: "When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, app components, and exported intent filters?",
+        options: [ "classes.dex", "AndroidManifest.xml", "resources.arsc", "META-INF/CERT.SF" ],
+        answer: 1,
+        explanation: "AndroidManifest.xml outlines app structure, granted system permissions, exported services, activity entry points, and broad security settings."
       },
       {
-        "id": 47,
-        "category": "Mobile, IoT, & OT Security",
-        "question": "Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?",
-        "options": [ "CoAP", "MQTT", "Modbus", "BACnet" ],
-        "answer": 1,
-        "explanation": "MQTT (Message Queuing Telemetry Transport) is an ISO standard publish-subscribe messaging protocol designed for constrained IoT devices on TCP port 1883 (8883 for TLS)."
+        id: 8,
+        category: "Mobile & IoT Security",
+        question: "Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?",
+        options: [ "CoAP", "MQTT", "Modbus", "BACnet" ],
+        answer: 1,
+        explanation: "MQTT (Message Queuing Telemetry Transport) is an ISO standard publish-subscribe messaging protocol designed for constrained IoT devices on TCP port 1883 (8883 for TLS)."
       },
       {
-        "id": 48,
-        "category": "Mobile, IoT, & OT Security",
-        "question": "In Industrial Control Systems (ICS/SCADA), which legacy serial communication protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?",
-        "options": [ "Modbus RTU/TCP", "HTTPS", "SSH", "SNMPv3" ],
-        "answer": 0,
-        "explanation": "Modbus protocol was designed without security features, so any device on the network can send raw read/write register commands directly to Programmable Logic Controllers (PLCs)."
+        id: 9,
+        category: "OT & SCADA Security",
+        question: "In Industrial Control Systems (ICS/SCADA), which legacy serial communication protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?",
+        options: [ "Modbus RTU/TCP", "HTTPS", "SSH", "SNMPv3" ],
+        answer: 0,
+        explanation: "Modbus protocol was designed without security features, so any device on the network can send raw read/write register commands directly to Programmable Logic Controllers (PLCs)."
       },
       {
-        "id": 49,
-        "category": "Cloud Computing",
-        "question": "Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an Infrastructure as a Service (IaaS) deployment model?",
-        "options": [ "Hypervisor patch management", "Guest Operating System patching and application security configurations", "Physical data center rack physical security", "Storage drive hardware decommissioning" ],
-        "answer": 1,
-        "explanation": "In IaaS, the cloud provider manages infrastructure and physical data centers, while the customer remains responsible for OS patching, firewall settings, and applications."
+        id: 10,
+        category: "Cloud Computing",
+        question: "Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an Infrastructure as a Service (IaaS) deployment model?",
+        options: [ "Hypervisor patch management", "Guest Operating System patching and application security configurations", "Physical data center rack physical security", "Storage drive hardware decommissioning" ],
+        answer: 1,
+        explanation: "In IaaS, the cloud provider manages infrastructure and physical data centers, while the customer remains responsible for OS patching, firewall settings, and applications."
       },
       {
-        "id": 50,
-        "category": "Cloud Computing",
-        "question": "What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?",
-        "options": [ "127.0.0.1", "169.254.169.254", "192.168.1.1", "10.0.0.1" ],
-        "answer": 1,
-        "explanation": "The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials."
+        id: 11,
+        category: "Cloud Computing",
+        question: "What special IP address is queried inside cloud metadata endpoints (such as AWS EC2, GCP, or Azure VMs) to retrieve temporary instance credentials?",
+        options: [ "127.0.0.1", "169.254.169.254", "192.168.1.1", "10.0.0.1" ],
+        answer: 1,
+        explanation: "The Link-Local address 169.254.169.254 serves as the Instance Metadata Service (IMDS) endpoint in cloud environments, providing metadata and IAM credentials."
       },
       {
-        "id": 51,
-        "category": "Cryptography",
-        "question": "Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?",
-        "options": [ "DES", "3DES", "AES (Advanced Encryption Standard)", "Blowfish" ],
-        "answer": 2,
-        "explanation": "AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits."
+        id: 12,
+        category: "Cryptography",
+        question: "Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?",
+        options: [ "DES", "3DES", "AES (Advanced Encryption Standard)", "Blowfish" ],
+        answer: 2,
+        explanation: "AES operates on 128-bit block sizes with supported key lengths of 128, 192, and 256 bits."
       },
       {
-        "id": 52,
-        "category": "Cryptography",
-        "question": "In Public Key Infrastructure (PKI), what is the function of a Digital Signature?",
-        "options": [ "Encrypts the original message using the receiver's public key for confidential transmission", "Provides sender authenticity, non-repudiation, and message integrity using asymmetric cryptography", "Converts plain text into Base64 format", "Generates a symmetric key during SSL/TLS handshakes" ],
-        "answer": 1,
-        "explanation": "A Digital Signature is created using the sender's private key, proving authenticity and integrity while guaranteeing non-repudiation."
+        id: 13,
+        category: "Cryptography",
+        question: "In Public Key Infrastructure (PKI), what is the function of a Digital Signature?",
+        options: [ "Encrypts the original message using the receiver's public key for confidential transmission", "Provides sender authenticity, non-repudiation, and message integrity using asymmetric cryptography", "Converts plain text into Base64 format", "Generates a symmetric key during SSL/TLS handshakes" ],
+        answer: 1,
+        explanation: "A Digital Signature is created using the sender's private key, proving authenticity and integrity while guaranteeing non-repudiation."
       },
       {
-        "id": 53,
-        "category": "Cryptography",
-        "question": "Which cryptographic hash function produces a 256-bit output digest and belongs to the Secure Hash Algorithm family?",
-        "options": [ "MD5", "SHA-1", "SHA-256", "RIPEMD-160" ],
-        "answer": 2,
-        "explanation": "SHA-256 belongs to the SHA-2 family and produces a fixed 256-bit (32-byte) output hash length."
+        id: 14,
+        category: "Cryptography",
+        question: "Which cryptographic hash function produces a 256-bit output digest and belongs to the Secure Hash Algorithm family?",
+        options: [ "MD5", "SHA-1", "SHA-256", "RIPEMD-160" ],
+        answer: 2,
+        explanation: "SHA-256 belongs to the SHA-2 family and produces a fixed 256-bit (32-byte) output hash length."
       },
       {
-        "id": 54,
-        "category": "Scanning Networks",
-        "question": "What type of scan does 'nmap -sU' perform on a target network?",
-        "options": [ "TCP Connect Scan", "UDP Scan", "SCTP INIT Scan", "TCP Idle Scan" ],
-        "answer": 1,
-        "explanation": "'nmap -sU' executes a UDP scan, sending UDP packets to targeted ports to assess whether services like DNS, SNMP, or DHCP are accessible."
+        id: 15,
+        category: "Scanning Networks",
+        question: "What type of scan does 'nmap -sU' perform on a target network?",
+        options: [ "TCP Connect Scan", "UDP Scan", "SCTP INIT Scan", "TCP Idle Scan" ],
+        answer: 1,
+        explanation: "'nmap -sU' executes a UDP scan, sending UDP packets to targeted ports to assess whether services like DNS, SNMP, or DHCP are accessible."
       },
       {
-        "id": 55,
-        "category": "Web Application Hacking",
-        "question": "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting 'alg': 'none'. What vulnerability is the attacker exploiting?",
-        "options": [ "JWT Signature Bypass", "SQL Injection in JWT Claims", "XML External Entity Attack", "Cross-Site Scripting" ],
-        "answer": 0,
-        "explanation": "Setting 'alg': 'none' forces unverified JWT tokens through applications that accept unsigned tokens, bypassing signature verification controls."
+        id: 16,
+        category: "Web Application Hacking",
+        question: "An attacker manipulates a JWT (JSON Web Token) header algorithm field by setting 'alg': 'none'. What vulnerability is the attacker exploiting?",
+        options: [ "JWT Signature Bypass", "SQL Injection in JWT Claims", "XML External Entity Attack", "Cross-Site Scripting" ],
+        answer: 0,
+        explanation: "Setting 'alg': 'none' forces unverified JWT tokens through applications that accept unsigned tokens, bypassing signature verification controls."
       },
       {
-        "id": 56,
-        "category": "System Hacking",
-        "question": "Which Linux file contains local account user definitions, default shells, and assigned UID/GIDs (without storing encrypted password hashes)?",
-        "options": [ "/etc/shadow", "/etc/passwd", "/etc/sudoers", "/etc/group" ],
-        "answer": 1,
-        "explanation": "/etc/passwd contains account configurations, UIDs, GIDs, and shell paths. Password hashes reside in /etc/shadow."
+        id: 17,
+        category: "System Hacking",
+        question: "Which Linux file contains local account user definitions, default shells, and assigned UID/GIDs (without storing encrypted password hashes)?",
+        options: [ "/etc/shadow", "/etc/passwd", "/etc/sudoers", "/etc/group" ],
+        answer: 1,
+        explanation: "/etc/passwd contains account configurations, UIDs, GIDs, and shell paths. Password hashes reside in /etc/shadow."
       },
       {
-        "id": 57,
-        "category": "Wireless Networks",
-        "question": "Which modern Wi-Fi security standard replaces WPA2 and introduces Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks?",
-        "options": [ "WEP2", "WPA3", "802.1X Enterprise", "WPA-TKIP" ],
-        "answer": 1,
-        "explanation": "WPA3 introduces SAE (Simultaneous Authentication of Equals / Dragonfly handshake) to prevent offline dictionary attacks on preshared keys."
+        id: 18,
+        category: "Wireless Networks",
+        question: "Which modern Wi-Fi security standard replaces WPA2 and introduces Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks?",
+        options: [ "WEP2", "WPA3", "802.1X Enterprise", "WPA-TKIP" ],
+        answer: 1,
+        explanation: "WPA3 introduces SAE (Simultaneous Authentication of Equals / Dragonfly handshake) to prevent offline dictionary attacks on preshared keys."
       },
       {
-        "id": 58,
-        "category": "Evading IDS, Firewalls, & Honeypots",
-        "question": "What Nmap option allows an operator to inject fake source IP addresses alongside the real IP address to obscure the scanner's actual origin?",
-        "options": [ "-D (Decoy Scan)", "-S (Spoof IP)", "-g (Source Port)", "--spoof-mac" ],
-        "answer": 0,
-        "explanation": "The '-D' decoy flag blends the real scan traffic among fake IP origins, making it difficult for network analysts to isolate the real scanner IP."
+        id: 19,
+        category: "Evading IDS & Firewalls",
+        question: "What Nmap option allows an operator to inject fake source IP addresses alongside the real IP address to obscure the scanner's actual origin?",
+        options: [ "-D (Decoy Scan)", "-S (Spoof IP)", "-g (Source Port)", "--spoof-mac" ],
+        answer: 0,
+        explanation: "The '-D' decoy flag blends the real scan traffic among fake IP origins, making it difficult for network analysts to isolate the real scanner IP."
       },
       {
-        "id": 59,
-        "category": "Cloud Computing",
-        "question": "Which cloud security risk occurs when an attacker obtains persistent control over cloud management console API keys or root user credentials?",
-        "options": [ "Control Plane Compromise / Account Takeover", "Side-channel VM escape", "BGP Route Leaking", "Subnet IP Conflict" ],
-        "answer": 0,
-        "explanation": "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and bi
+        id: 20,
+        category: "Cloud Computing",
+        question: "Which cloud security risk occurs when an attacker obtains persistent control over cloud management console API keys or root user credentials?",
+        options: [ "Control Plane Compromise / Account Takeover", "Side-channel VM escape", "BGP Route Leaking", "Subnet IP Conflict" ],
+        answer: 0,
+        explanation: "Compromise of management plane APIs or root keys gives attackers administrative control over cloud infrastructure, resources, and billing."
+      }
+    ];
+
+    let submitted = false;
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      questions.forEach((q, index) => {
+        const qCar
