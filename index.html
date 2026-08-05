@@ -1,375 +1,612 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CEH Certification Practice Test</title>
-  <style>
-    :root {
-      --bg-color: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --correct-bg: #dcfce7;
-      --correct-border: #16a34a;
-      --correct-text: #15803d;
-      --wrong-bg: #fee2e2;
-      --wrong-border: #dc2626;
-      --wrong-text: #b91c1c;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    [data-theme="dark"] {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --correct-bg: #064e3b;
-      --correct-border: #22c55e;
-      --correct-text: #86efac;
-      --wrong-bg: #7f1d1d;
-      --wrong-border: #ef4444;
-      --wrong-text: #fca5a5;
-    }
+<title>Computer Studies Final Exam Test</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 60px;
-    }
+<style>
 
-    header {
-      background-color: var(--card-bg);
-      border-bottom: 1px solid var(--border-color);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-    .brand { font-size: 1.25rem; font-weight: 700; }
-    .theme-btn {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+body{
+    background:#f4f6f9;
+    color:#222;
+    padding:20px;
+    transition:0.3s;
+}
 
-    .main-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
 
-    .info-card, .results-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow);
-    }
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
 
-    .results-card { display: none; text-align: center; }
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+}
 
-    .question-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: var(--shadow);
-    }
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
 
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
+.dark-btn{
+    background:#222;
+    color:white;
+    float:right;
+}
 
-    .q-meta { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-    .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; }
-    .options-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.question{
+    margin:25px 0;
+    padding:20px;
+    border-radius:10px;
+    background:#f8f9fa;
+}
 
-    .option-label {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .option-label:hover { border-color: var(--primary); }
+.question h3{
+    margin-bottom:15px;
+}
 
-    .option-label.correct-answer {
-      background-color: var(--correct-bg) !important;
-      border-color: var(--correct-border) !important;
-      color: var(--correct-text) !important;
-      font-weight: 600;
-    }
-    .option-label.wrong-selection {
-      background-color: var(--wrong-bg) !important;
-      border-color: var(--wrong-border) !important;
-      color: var(--wrong-text) !important;
-    }
+.option{
+    display:block;
+    margin:10px 0;
+}
 
-    .explanation-box {
-      display: none;
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 8px;
-      background-color: rgba(0, 0, 0, 0.03);
-      border-left: 4px solid var(--primary);
-      font-size: 0.9rem;
-    }
+.option input{
+    margin-right:10px;
+}
 
-    .controls-panel { text-align: center; margin-top: 2rem; }
-    .action-btn {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.85rem 2rem;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-  </style>
+#submit{
+    background:#007bff;
+    color:white;
+    width:100%;
+    margin-top:20px;
+}
+
+#result{
+    display:none;
+    margin-top:25px;
+    padding:20px;
+    background:#e8f5e9;
+    border-radius:10px;
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+
+/* DARK MODE */
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .container{
+    background:#1e1e1e;
+}
+
+.dark .question{
+    background:#2a2a2a;
+}
+
+.dark #result{
+    background:#263238;
+}
+
+
+</style>
+
 </head>
+
+
 <body>
 
-  <header>
-    <div class="brand">🛡️ CEH Certification Practice</div>
-    <button class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
-  </header>
 
-  <main class="main-container">
-    
-    <div class="info-card">
-      <h2>Certified Ethical Hacker (CEH) Exam</h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">
-        Answer the multiple-choice questions covering core security domains including SQL Injection, Wireless Networks, Cloud Security, Cryptography, and Mobile/IoT Security. Click <strong>Submit Exam</strong> to calculate your score and review detailed explanations.
-      </p>
-    </div>
+<div class="container">
 
-    <div class="results-card" id="results-summary">
-      <h2 id="pass-fail-title">Results Overview</h2>
-      <p id="score-text" style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0;"></p>
-    </div>
 
-    <form id="quiz-form">
+<button class="dark-btn" onclick="toggleDark()">
+Dark Mode
+</button>
 
-      <!-- Question 1 -->
-      <div class="question-card" id="q-card-1" data-answer="0">
-        <div class="q-header"><span class="q-meta">Question 1 of 20 • SQL Injection</span></div>
-        <div class="q-text">Which SQL Injection payload is commonly used to bypass authentication by forcing the WHERE clause evaluation to true?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q1" value="0"> <span>' OR '1'='1</span></label>
-          <label class="option-label"><input type="radio" name="q1" value="1"> <span>' AND 1=2</span></label>
-          <label class="option-label"><input type="radio" name="q1" value="2"> <span>|| id</span></label>
-          <label class="option-label"><input type="radio" name="q1" value="3"> <span>UNION SELECT NULL</span></label>
-        </div>
-        <div class="explanation-box" id="exp-1">
-          <strong>Explanation:</strong> ' OR '1'='1 evaluates to true for all database rows, bypassing WHERE clause authentication logic.
-        </div>
-      </div>
+<h1>Computer Studies Final Examination</h1>
 
-      <!-- Question 2 -->
-      <div class="question-card" id="q-card-2" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 2 of 20 • SQL Injection</span></div>
-        <div class="q-text">What SQL Injection technique relies on forcing the database engine to generate explicit runtime errors containing data extracted from system tables?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q2" value="0"> <span>Union-Based SQLi</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="1"> <span>Error-Based SQLi</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="2"> <span>Blind Time-Based SQLi</span></label>
-          <label class="option-label"><input type="radio" name="q2" value="3"> <span>Out-of-Band SQLi</span></label>
-        </div>
-        <div class="explanation-box" id="exp-2">
-          <strong>Explanation:</strong> Error-Based SQL Injection intentionally triggers database error messages that reveal confidential system table details.
-        </div>
-      </div>
+<p class="subtitle">
+50 Questions | Self Marking | Final Score Display
+</p>
 
-      <!-- Question 3 -->
-      <div class="question-card" id="q-card-3" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 3 of 20 • SQL Injection</span></div>
-        <div class="q-text">What is the primary defensive code construct recommended by OWASP to completely neutralize SQL Injection vulnerabilities?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q3" value="0"> <span>Client-side JavaScript input validation</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="1"> <span>Parameterized Queries / Prepared Statements</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="2"> <span>Base64 encoding all database inputs</span></label>
-          <label class="option-label"><input type="radio" name="q3" value="3"> <span>Web Application Firewall (WAF) regex filtering alone</span></label>
-        </div>
-        <div class="explanation-box" id="exp-3">
-          <strong>Explanation:</strong> Parameterized queries separate query structure from user parameters, preventing malicious code execution.
-        </div>
-      </div>
 
-      <!-- Question 4 -->
-      <div class="question-card" id="q-card-4" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 4 of 20 • Wireless Networks</span></div>
-        <div class="q-text">Which weak encryption algorithm in IEEE 802.11 standards relies on the RC4 stream cipher with a short 24-bit Initialization Vector (IV)?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q4" value="0"> <span>WPA2-CCMP</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="1"> <span>WEP (Wired Equivalent Privacy)</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="2"> <span>WPA3-SAE</span></label>
-          <label class="option-label"><input type="radio" name="q4" value="3"> <span>TKIP</span></label>
-        </div>
-        <div class="explanation-box" id="exp-4">
-          <strong>Explanation:</strong> WEP uses RC4 with a small 24-bit IV, leading to rapid key recovery after collecting sufficient packets.
-        </div>
-      </div>
+<form id="quizForm">
 
-      <!-- Question 5 -->
-      <div class="question-card" id="q-card-5" data-answer="0">
-        <div class="q-header"><span class="q-meta">Question 5 of 20 • Wireless Networks</span></div>
-        <div class="q-text">An attacker sets up a rogue Wi-Fi access point broadcast with the exact same SSID and channel configuration as a legitimate enterprise network. What is this attack called?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q5" value="0"> <span>Evil Twin Attack</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="1"> <span>Deauthentication Attack</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="2"> <span>Bluejacking</span></label>
-          <label class="option-label"><input type="radio" name="q5" value="3"> <span>KRACK Attack</span></label>
-        </div>
-        <div class="explanation-box" id="exp-5">
-          <strong>Explanation:</strong> An Evil Twin mimics a trusted access point to trick devices into connecting through the attacker.
-        </div>
-      </div>
 
-      <!-- Question 6 -->
-      <div class="question-card" id="q-card-6" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 6 of 20 • Wireless Networks</span></div>
-        <div class="q-text">What 802.11 frame type is manipulated by tools like aireplay-ng to force disconnect client stations from an Access Point?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q6" value="0"> <span>Association Request Frame</span></label>
-          <label class="option-label"><input type="radio" name="q6" value="1"> <span>Deauthentication Frame</span></label>
-          <label class="option-label"><input type="radio" name="q6" value="2"> <span>Beacon Frame</span></label>
-          <label class="option-label"><input type="radio" name="q6" value="3"> <span>Probe Response Frame</span></label>
-        </div>
-        <div class="explanation-box" id="exp-6">
-          <strong>Explanation:</strong> Unencrypted 802.11 deauthentication management frames can be spoofed to knock target clients offline.
-        </div>
-      </div>
+<!-- QUESTION 1 -->
 
-      <!-- Question 7 -->
-      <div class="question-card" id="q-card-7" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 7 of 20 • Mobile & IoT Security</span></div>
-        <div class="q-text">When reverse engineering an Android APK file using JADX or Apktool, which essential manifest file defines requested permissions, components, and intent filters?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q7" value="0"> <span>classes.dex</span></label>
-          <label class="option-label"><input type="radio" name="q7" value="1"> <span>AndroidManifest.xml</span></label>
-          <label class="option-label"><input type="radio" name="q7" value="2"> <span>resources.arsc</span></label>
-          <label class="option-label"><input type="radio" name="q7" value="3"> <span>META-INF/CERT.SF</span></label>
-        </div>
-        <div class="explanation-box" id="exp-7">
-          <strong>Explanation:</strong> AndroidManifest.xml outlines declared permissions, components, entry points, and broad security settings.
-        </div>
-      </div>
+<div class="question">
 
-      <!-- Question 8 -->
-      <div class="question-card" id="q-card-8" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 8 of 20 • Mobile & IoT Security</span></div>
-        <div class="q-text">Which lightweight publish-subscribe messaging protocol is widely used in IoT device communication and operates by default on TCP port 1883?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q8" value="0"> <span>CoAP</span></label>
-          <label class="option-label"><input type="radio" name="q8" value="1"> <span>MQTT</span></label>
-          <label class="option-label"><input type="radio" name="q8" value="2"> <span>Modbus</span></label>
-          <label class="option-label"><input type="radio" name="q8" value="3"> <span>BACnet</span></label>
-        </div>
-        <div class="explanation-box" id="exp-8">
-          <strong>Explanation:</strong> MQTT is standard for constrained IoT devices on port 1883 (or 8883 over TLS).
-        </div>
-      </div>
+<h3>1. What is the main purpose of an operating system?</h3>
 
-      <!-- Question 9 -->
-      <div class="question-card" id="q-card-9" data-answer="0">
-        <div class="q-header"><span class="q-meta">Question 9 of 20 • OT & SCADA Security</span></div>
-        <div class="q-text">In Industrial Control Systems (ICS/SCADA), which legacy protocol lacks native authentication or encryption, leaving PLCs vulnerable to unauthorized command injection?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q9" value="0"> <span>Modbus RTU/TCP</span></label>
-          <label class="option-label"><input type="radio" name="q9" value="1"> <span>HTTPS</span></label>
-          <label class="option-label"><input type="radio" name="q9" value="2"> <span>SSH</span></label>
-          <label class="option-label"><input type="radio" name="q9" value="3"> <span>SNMPv3</span></label>
-        </div>
-        <div class="explanation-box" id="exp-9">
-          <strong>Explanation:</strong> Modbus lacks native authentication, allowing raw read/write commands to be issued directly to PLCs.
-        </div>
-      </div>
+<label class="option">
+<input type="radio" name="q1" value="A">
+A. To create websites only
+</label>
 
-      <!-- Question 10 -->
-      <div class="question-card" id="q-card-10" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 10 of 20 • Cloud Computing</span></div>
-        <div class="q-text">Under the AWS Shared Responsibility Model, which security task is the cloud customer directly responsible for in an IaaS deployment model?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q10" value="0"> <span>Hypervisor patch management</span></label>
-          <label class="option-label"><input type="radio" name="q10" value="1"> <span>Guest Operating System patching and app security</span></label>
-          <label class="option-label"><input type="radio" name="q10" value="2"> <span>Physical data center rack security</span></label>
-          <label class="option-label"><input type="radio" name="q10" value="3"> <span>Storage drive hardware decommissioning</span></label>
-        </div>
-        <div class="explanation-box" id="exp-10">
-          <strong>Explanation:</strong> In IaaS, customers remain responsible for guest OS maintenance, firewall rules, and application logic.
-        </div>
-      </div>
+<label class="option">
+<input type="radio" name="q1" value="B">
+B. To manage computer hardware and software resources
+</label>
 
-      <!-- Question 11 -->
-      <div class="question-card" id="q-card-11" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 11 of 20 • Cloud Computing</span></div>
-        <div class="q-text">What special link-local IP address is queried inside cloud metadata endpoints to retrieve temporary IAM instance credentials?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q11" value="0"> <span>127.0.0.1</span></label>
-          <label class="option-label"><input type="radio" name="q11" value="1"> <span>169.254.169.254</span></label>
-          <label class="option-label"><input type="radio" name="q11" value="2"> <span>192.168.1.1</span></label>
-          <label class="option-label"><input type="radio" name="q11" value="3"> <span>10.0.0.1</span></label>
-        </div>
-        <div class="explanation-box" id="exp-11">
-          <strong>Explanation:</strong> The Link-Local address 169.254.169.254 hosts the Instance Metadata Service (IMDS).
-        </div>
-      </div>
+<label class="option">
+<input type="radio" name="q1" value="C">
+C. To replace the CPU
+</label>
 
-      <!-- Question 12 -->
-      <div class="question-card" id="q-card-12" data-answer="2">
-        <div class="q-header"><span class="q-meta">Question 12 of 20 • Cryptography</span></div>
-        <div class="q-text">Which symmetric encryption standard utilizes fixed block sizes of 128 bits and key sizes of 128, 192, or 256 bits?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q12" value="0"> <span>DES</span></label>
-          <label class="option-label"><input type="radio" name="q12" value="1"> <span>3DES</span></label>
-          <label class="option-label"><input type="radio" name="q12" value="2"> <span>AES (Advanced Encryption Standard)</span></label>
-          <label class="option-label"><input type="radio" name="q12" value="3"> <span>Blowfish</span></label>
-        </div>
-        <div class="explanation-box" id="exp-12">
-          <strong>Explanation:</strong> AES operates on 128-bit block sizes with key lengths of 128, 192, or 256 bits.
-        </div>
-      </div>
+<label class="option">
+<input type="radio" name="q1" value="D">
+D. To increase internet speed
+</label>
 
-      <!-- Question 13 -->
-      <div class="question-card" id="q-card-13" data-answer="1">
-        <div class="q-header"><span class="q-meta">Question 13 of 20 • Cryptography</span></div>
-        <div class="q-text">In Public Key Infrastructure (PKI), what is the primary security function of a Digital Signature?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q13" value="0"> <span>Encrypts the message using receiver public key</span></label>
-          <label class="option-label"><input type="radio" name="q13" value="1"> <span>Provides authenticity, non-repudiation, and message integrity</span></label>
-          <label class="option-label"><input type="radio" name="q13" value="2"> <span>Converts plain text into Base64 format</span></label>
-          <label class="option-label"><input type="radio" name="q13" value="3"> <span>Generates symmetric keys during SSL handshakes</span></label>
-        </div>
-        <div class="explanation-box" id="exp-13">
-          <strong>Explanation:</strong> Signed with the sender's private key, digital signatures enforce authenticity, integrity, and non-repudiation.
-        </div>
-      </div>
+</div>
 
-      <!-- Question 14 -->
-      <div class="question-card" id="q-card-14" data-answer="2">
-        <div class="q-header"><span class="q-meta">Question 14 of 20 • Cryptography</span></div>
-        <div class="q-text">Which cryptographic hash function produces a 256-bit output digest and belongs to the SHA-2 family?</div>
-        <div class="options-list">
-          <label class="option-label"><input type="radio" name="q14" value="0"> <span>MD5</span></label>
-          <label class="option-label"><input type="radio" name="q14" value="1"
+
+
+<!-- QUESTION 2 -->
+
+<div class="question">
+
+<h3>
+2. Which HTML tag is used to create the largest heading?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q2" value="A">
+A. &lt;h6&gt;
+</label>
+
+
+<label class="option">
+<input type="radio" name="q2" value="B">
+B. &lt;head&gt;
+</label>
+
+
+<label class="option">
+<input type="radio" name="q2" value="C">
+C. &lt;h1&gt;
+</label>
+
+
+<label class="option">
+<input type="radio" name="q2" value="D">
+D. &lt;title&gt;
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 3 -->
+
+<div class="question">
+
+<h3>
+3. Which language is mainly used to style HTML web pages?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q3" value="A">
+A. Python
+</label>
+
+
+<label class="option">
+<input type="radio" name="q3" value="B">
+B. CSS
+</label>
+
+
+<label class="option">
+<input type="radio" name="q3" value="C">
+C. SQL
+</label>
+
+
+<label class="option">
+<input type="radio" name="q3" value="D">
+D. Bash
+</label>
+
+
+</div>
+
+
+
+
+<!-- QUESTION 4 -->
+
+<div class="question">
+
+<h3>
+4. In Python, which symbol is used to write a comment?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q4" value="A">
+A. //
+</label>
+
+
+<label class="option">
+<input type="radio" name="q4" value="B">
+B. #
+</label>
+
+
+<label class="option">
+<input type="radio" name="q4" value="C">
+C. &lt;!-- --&gt;
+</label>
+
+
+<label class="option">
+<input type="radio" name="q4" value="D">
+D. **
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 5 -->
+
+
+<div class="question">
+
+<h3>
+5. What does SQL stand for?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q5" value="A">
+A. Structured Query Language
+</label>
+
+
+<label class="option">
+<input type="radio" name="q5" value="B">
+B. Simple Question Logic
+</label>
+
+
+<label class="option">
+<input type="radio" name="q5" value="C">
+C. System Query Link
+</label>
+
+
+<label class="option">
+<input type="radio" name="q5" value="D">
+D. Software Quality Language
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 6 -->
+
+<div class="question">
+
+<h3>
+6. Which database is commonly used with small Python projects because it is lightweight?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q6" value="A">
+A. SQLite
+</label>
+
+
+<label class="option">
+<input type="radio" name="q6" value="B">
+B. Photoshop
+</label>
+
+
+<label class="option">
+<input type="radio" name="q6" value="C">
+C. Linux
+</label>
+
+
+<label class="option">
+<input type="radio" name="q6" value="D">
+D. HTML
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 7 -->
+
+<div class="question">
+
+<h3>
+7. Which Python framework is commonly used for building lightweight web applications?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q7" value="A">
+A. Flask
+</label>
+
+
+<label class="option">
+<input type="radio" name="q7" value="B">
+B. Excel
+</label>
+
+
+<label class="option">
+<input type="radio" name="q7" value="C">
+C. MySQL
+</label>
+
+
+<label class="option">
+<input type="radio" name="q7" value="D">
+D. Android
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 8 -->
+
+<div class="question">
+
+<h3>
+8. What is the purpose of Git?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q8" value="A">
+A. Video editing
+</label>
+
+
+<label class="option">
+<input type="radio" name="q8" value="B">
+B. Version control and tracking code changes
+</label>
+
+
+<label class="option">
+<input type="radio" name="q8" value="C">
+C. Antivirus scanning
+</label>
+
+
+<label class="option">
+<input type="radio" name="q8" value="D">
+D. Database hosting
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 9 -->
+
+<div class="question">
+
+<h3>
+9. What does IP address identify on a network?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q9" value="A">
+A. A device location/address on the network
+</label>
+
+
+<label class="option">
+<input type="radio" name="q9" value="B">
+B. A keyboard key
+</label>
+
+
+<label class="option">
+<input type="radio" name="q9" value="C">
+B. A programming language
+</label>
+
+
+<label class="option">
+<input type="radio" name="q9" value="D">
+D. A database table
+</label>
+
+</div>
+
+
+
+
+<!-- QUESTION 10 -->
+
+
+<div class="question">
+
+<h3>
+10. Which tool is commonly used in cybersecurity for network analysis?
+</h3>
+
+
+<label class="option">
+<input type="radio" name="q10" value="A">
+A. Wireshark
+</label>
+
+
+<label class="option">
+<input type="radio" name="q10" value="B">
+B. Microsoft Word
+</label>
+
+
+<label class="option">
+<input type="radio" name="q10" value="C">
+C. Paint
+</label>
+
+
+<label class="option">
+<input type="radio" name="q10" value="D">
+D. Calculator
+</label>
+
+</div>
+
+
+<!-- MORE QUESTIONS WILL BE ADDED HERE -->
+
+
+<button id="submit" type="button" onclick="submitQuiz()">
+Submit Exam
+</button>
+
+
+</form>
+
+
+
+<div id="result"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+}
+
+
+
+function submitQuiz(){
+
+let answers={
+q1:"B",
+q2:"C",
+q3:"B",
+q4:"B",
+q5:"A",
+q6:"A",
+q7:"A",
+q8:"B",
+q9:"A",
+q10:"A"
+};
+
+
+let score=0;
+let total=Object.keys(answers).length;
+
+
+for(let q in answers){
+
+let selected=document.querySelector(
+'input[name="'+q+'"]:checked'
+);
+
+
+if(selected && selected.value===answers[q]){
+score++;
+}
+
+}
+
+
+
+let percentage=(score/total)*100;
+
+
+document.getElementById("result").style.display="block";
+
+
+document.getElementById("result").innerHTML=
+`
+<h2>Exam Result</h2>
+
+<p>Score: ${score}/${total}</p>
+
+<p>Percentage: ${percentage}%</p>
+
+<p>
+${percentage>=50 ? "PASS" : "FAIL"}
+</p>
+
+<p>
+Correct answers will be displayed in the final version.
+</p>
+
+`;
+
+window.scrollTo(0,document.body.scrollHeight);
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
