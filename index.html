@@ -1839,57 +1839,21 @@ document.body.classList.toggle("dark");
 function submitQuiz(){
 
 let answers={
-q1:"B",
-q2:"C",
-q3:"B",
-q4:"B",
-q5:"A",
-q6:"A",
-q7:"A",
-q8:"B",
-q9:"A",
-q10:"A",
-
-q11:"A",
-q12:"B",
-q13:"A",
-q14:"B",
-q15:"A",
-q16:"A",
-q17:"A",
-q18:"B",
-q19:"A",
-q20:"C",
-
-q21:"A",
-q22:"C",
-q23:"A",
-q24:"A",
-q25:"A",
-q26:"A",
-q27:"A",
-q28:"A",
-q29:"A",
-q30:"A",
-
-q31:"A",
-q32:"A",
-q33:"A",
-q34:"A",
-q35:"A",
-q36:"A",
-q37:"A",
-q38:"A",
-q39:"A",
-q40:"A",
-
-
+q1:"B",q2:"C",q3:"B",q4:"B",q5:"A",
+q6:"A",q7:"A",q8:"B",q9:"A",q10:"A",
+q11:"A",q12:"B",q13:"A",q14:"B",q15:"A",
+q16:"A",q17:"A",q18:"B",q19:"A",q20:"C",
+q21:"A",q22:"C",q23:"A",q24:"A",q25:"A",
+q26:"A",q27:"A",q28:"A",q29:"A",q30:"A",
+q31:"A",q32:"A",q33:"A",q34:"A",q35:"A",
+q36:"A",q37:"A",q38:"A",q39:"A",q40:"A",
+q41:"A",q42:"A",q43:"A",q44:"A",q45:"A",
+q46:"A",q47:"A",q48:"A",q49:"A",q50:"A"
 };
 
 
 let score=0;
-let total=Object.keys(answers).length;
-
+let review="";
 
 for(let q in answers){
 
@@ -1899,39 +1863,48 @@ let selected=document.querySelector(
 
 
 if(selected && selected.value===answers[q]){
+
 score++;
+
+review += `<p class="correct">${q}: Correct</p>`;
+
+}
+else{
+
+review += `<p class="wrong">${q}: Wrong - Correct answer: ${answers[q]}</p>`;
+
 }
 
 }
 
 
-
-let percentage=(score/total)*100;
+let percentage=(score/50)*100;
 
 
 document.getElementById("result").style.display="block";
 
 
-document.getElementById("result").innerHTML=
-`
-<h2>Exam Result</h2>
+document.getElementById("result").innerHTML=`
 
-<p>Score: ${score}/${total}</p>
+<h2>Final Examination Result</h2>
 
-<p>Percentage: ${percentage}%</p>
+<h3>Score: ${score}/50</h3>
 
-<p>
-${percentage>=50 ? "PASS" : "FAIL"}
-</p>
+<h3>Percentage: ${percentage}%</h3>
 
-<p>
-Correct answers will be displayed in the final version.
-</p>
+<h3>
+${percentage >= 50 ? "PASS ✅" : "FAIL ❌"}
+</h3>
+
+<hr>
+
+<h3>Answer Review</h3>
+
+${review}
 
 `;
 
 window.scrollTo(0,document.body.scrollHeight);
-
 
 }
 
